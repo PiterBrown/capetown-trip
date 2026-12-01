@@ -26,7 +26,10 @@
 .owner{margin-bottom:16px}
 #ownOut,#ownIn{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .tokbox{flex-basis:100%;display:grid;gap:10px;max-width:680px;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}
-#tokMsg{font-size:15px;color:var(--mute)}
+#tokMsg,#pwMsg{font-size:15px;color:var(--mute)}
+.stackf{display:grid;gap:10px}
+.linkbtn{background:none;border:0;color:var(--blue);text-decoration:underline;min-height:44px;padding:0 6px}
+#ownIn .tokbox{margin-top:4px}
 .ro .ht{grid-template-columns:minmax(0,1fr) auto}
 @media(max-width:600px){.ro .ht{grid-template-columns:minmax(0,1fr)}.ro .hp{grid-column:1;text-align:left}.hp span{white-space:normal}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -164,14 +167,27 @@ details.ai[open]{display:grid;gap:8px}
  <div class="wrap">
   <div class="stayhead"><h2>Жильё</h2><p class="sum" id="sum" aria-live="polite"></p></div>
   <div class="owner">
-    <div id="ownOut"><span class="hint">Добавлять и менять отели может владелец страницы.</span><button type="button" class="btn" id="ownBtn">Я владелец</button>
+    <div id="ownOut"><span class="hint">Добавлять и менять варианты можно по паролю.</span><button type="button" class="btn" id="ownBtn">Ввести пароль</button>
       <div id="tokbox" class="tokbox" hidden>
-        <label>GitHub-токен<input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
-        <p class="hint">Нужен fine-grained токен только для репозитория <b id="repoName"></b> с правом Contents: Read and write. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Создать токен на GitHub</a>. Токен хранится только в этом браузере и отправляется только в GitHub.</p>
-        <div class="actions"><button type="button" class="btn primary" id="tokSave">Войти</button><span id="tokMsg" role="status"></span></div>
+        <div id="pwMode" class="stackf">
+          <label>Пароль<input id="pw" type="password" autocomplete="current-password" spellcheck="false" placeholder="Кодовое слово или фраза"></label>
+          <div class="actions"><button type="button" class="btn primary" id="pwGo">Войти</button><button type="button" class="linkbtn" id="toTok">Войти токеном GitHub</button></div>
+        </div>
+        <div id="tokMode" class="stackf" hidden>
+          <label>GitHub-токен<input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+          <p class="hint">Fine-grained токен только для репозитория <b id="repoName"></b> с правом Contents: Read and write. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Создать токен на GitHub</a>.</p>
+          <div class="actions"><button type="button" class="btn primary" id="tokSave">Войти</button><button type="button" class="linkbtn" id="toPw">Войти по паролю</button></div>
+        </div>
+        <span id="tokMsg" role="status"></span>
       </div>
     </div>
-    <div id="ownIn" hidden><span class="hint">Режим редактирования: изменения сохраняются в репозиторий.</span><button type="button" class="btn" id="ownExit">Выйти</button></div>
+    <div id="ownIn" hidden><span class="hint" id="ownState">Режим редактирования.</span><button type="button" class="btn" id="pwSet" hidden>Пароль для друзей</button><button type="button" class="btn" id="ownExit">Выйти</button>
+      <div id="pwbox" class="tokbox" hidden>
+        <label>Новый пароль<input id="pwNew" type="password" autocomplete="new-password" spellcheck="false" placeholder="Например, три-четыре случайных слова"></label>
+        <p class="hint">Сам пароль нигде не хранится: в репозиторий попадает только ваш токен, зашифрованный этим паролем. Файл с ним публичный, поэтому короткий пароль можно подобрать — берите не меньше 12 символов, лучше 3–4 случайных слова. Регистр букв не важен.</p>
+        <div class="actions"><button type="button" class="btn primary" id="pwSave">Сохранить пароль</button><button type="button" class="linkbtn" id="pwOff">Отключить вход по паролю</button><span id="pwMsg" role="status"></span></div>
+      </div>
+    </div>
   </div>
   <form class="add" id="f" autocomplete="off" hidden>
     <h3 id="ftitle">Добавить вариант</h3>
@@ -256,63 +272,129 @@ const S={list:[],rates:{ZAR:16.9,RUB:82.5,EUR:0.89},edit:null,placing:null,sel:n
 const toUSD=(v,c)=>c==='USD'?v:v/(+S.rates[c]||1);
 function calc(h){const n=nightsOf(h),p=+h.price;if(!(p>0))return{n,ok:false};const tot=h.kind==='night'?p*n:p;return{n,ok:true,night:tot/n,tot,usd:toUSD(tot,h.cur)}}
 function msg(t){$('#msg').textContent=t}
-/* hotels live in data/hotels.json of the GitHub repo; the owner writes through the GitHub API with a token kept in this browser */
+/* hotels live in data/hotels.json of the GitHub repo. Editing goes through the GitHub API with the owner's token:
+   the owner signs in with the token once and sets a password; data/access.json keeps the token encrypted with that
+   password (PBKDF2 + AES-GCM), so anyone who knows the password can edit. The password itself is stored nowhere. */
 const GH=(()=>{const h=location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i),seg=location.pathname.split('/').filter(Boolean)[0];
-  return{owner:h?h[1]:'PiterBrown',repo:h&&seg&&!/\.html?$/.test(seg)?seg:'capetown-trip',branch:'main',path:'data/hotels.json'}})();
-const API=()=>'https://api.github.com/repos/'+GH.owner+'/'+GH.repo+'/contents/'+GH.path;
-const TKEY='ct-trip-gh-token:'+GH.repo;
-try{S.token=localStorage.getItem(TKEY)||null}catch(e){}
-const enc=s=>{const b=new TextEncoder().encode(s);let bin='';for(let i=0;i<b.length;i+=8192)bin+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(bin)};
-const dec=s=>new TextDecoder().decode(Uint8Array.from(atob(String(s).replace(/\s/g,'')),c=>c.charCodeAt(0)));
+  return{owner:h?h[1]:'PiterBrown',repo:h&&seg&&!/\.html?$/.test(seg)?seg:'capetown-trip',branch:'main',path:'data/hotels.json',access:'data/access.json'}})();
+const API=p=>'https://api.github.com/repos/'+GH.owner+'/'+GH.repo+'/contents/'+(p||GH.path);
+const TKEY='ct-trip-edit:'+GH.repo;
+try{const v=JSON.parse(localStorage.getItem(TKEY)||'null');if(v&&v.t){S.token=v.t;S.via=v.via||'token'}}catch(e){}
+const b64e=u=>{u=new Uint8Array(u);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+const b64d=s=>Uint8Array.from(atob(String(s).replace(/\s/g,'')),c=>c.charCodeAt(0));
+const enc=s=>b64e(new TextEncoder().encode(s));
+const dec=s=>new TextDecoder().decode(b64d(s));
 const ghHeaders=t=>Object.assign({Accept:'application/vnd.github+json'},(t||S.token)?{Authorization:'Bearer '+(t||S.token)}:{});
+/* password crypto */
+const normPw=p=>String(p).normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase();
+async function pwKey(pw,salt,iter){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(normPw(pw)),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function sealToken(token,pw){
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),iter=600000;
+  const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await pwKey(pw,salt,iter),new TextEncoder().encode(token));
+  return{v:1,kdf:'PBKDF2-SHA256',cipher:'AES-256-GCM',iter,salt:b64e(salt),iv:b64e(iv),ct:b64e(ct)}}
+async function openToken(box,pw){
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(box.iv)},await pwKey(pw,b64d(box.salt),+box.iter||600000),b64d(box.ct));
+  return new TextDecoder().decode(pt)}
+/* reading */
+function getRemote(p){return fetch(API(p)+'?ref='+GH.branch+'&t='+Date.now(),{headers:ghHeaders(),cache:'no-store'})}
+async function readJSON(p){
+  try{const r=await getRemote(p);if(r.ok){const j=await r.json();return{data:JSON.parse(dec(j.content)),sha:j.sha}}if(r.status===404)return{data:null,sha:null}}catch(e){}
+  try{const r=await fetch(ABS+p+'?t='+Date.now(),{cache:'no-store'});if(r.ok)return{data:await r.json(),sha:undefined};if(r.status===404)return{data:null,sha:null}}catch(e){}
+  return null}
 function applyData(v){
   S.list=Array.isArray(v&&v.hotels)?v.hotels.filter(h=>h&&typeof h.id==='string'&&typeof h.name==='string'):[];
   if(v&&v.rates)['ZAR','RUB','EUR'].forEach(k=>{if(+v.rates[k]>0)S.rates[k]=+v.rates[k]});
   renderRates();renderHotels()}
-function getRemote(){return fetch(API()+'?ref='+GH.branch+'&t='+Date.now(),{headers:ghHeaders(),cache:'no-store'})}
 async function loadData(){
-  try{const r=await getRemote();
-    if(r.ok){const j=await r.json();S.sha=j.sha;applyData(JSON.parse(dec(j.content)));return}
-    if(r.status===404&&S.token){S.sha=null;applyData({});return}
-    if(r.status===401&&S.token){setToken(null);$('#tokMsg').textContent='Токен больше не действует — войдите заново.'}
-  }catch(e){}
-  try{const r=await fetch(ABS+GH.path+'?t='+Date.now(),{cache:'no-store'});if(r.ok){applyData(await r.json());return}}catch(e){}
-  $('#store').textContent='Не удалось загрузить список отелей, попробуйте обновить страницу.'}
+  const r=await readJSON(GH.path);
+  if(!r){$('#store').textContent='Не удалось загрузить список отелей, попробуйте обновить страницу.';return}
+  if(r.sha!==undefined)S.sha=r.sha;applyData(r.data||{})}
+/* writing: one request at a time */
 let queue=Promise.resolve();
-function commit(list,message){
-  const run=async()=>{
-    if(!S.token){msg('Чтобы сохранять, войдите как владелец.');return false}
-    const body=JSON.stringify({updated:new Date().toISOString(),rates:{ZAR:+S.rates.ZAR,RUB:+S.rates.RUB,EUR:+S.rates.EUR},hotels:list},null,1);
+const serial=fn=>{const p=queue.then(fn,fn);queue=p.catch(()=>{});return p};
+async function putFile(path,text,message,sha,del,once){
+  for(let a=0;a<(once?1:2);a++){
+    let r;
+    try{r=await fetch(API(path),{method:del?'DELETE':'PUT',headers:Object.assign(ghHeaders(),{'Content-Type':'application/json'}),
+      body:JSON.stringify(Object.assign({message,branch:GH.branch},del?{}:{content:enc(text)},sha?{sha}:{}))})}
+    catch(e){return{ok:false,why:'net'}}
+    if(r.ok){const j=await r.json().catch(()=>({}));return{ok:true,sha:j.content&&j.content.sha}}
+    if((r.status===409||r.status===422||(del&&!sha))&&a===0){const g=await getRemote(path);if(g.ok){sha=(await g.json()).sha;continue}if(g.status===404){if(del)return{ok:true};sha=null;continue}}
+    return{ok:false,status:r.status}}
+  return{ok:false}}
+function failText(res){return res.why==='net'?'Нет связи с GitHub, попробуйте ещё раз.':
+  (res.status===401||res.status===403||res.status===404)?'GitHub не принял запись. Если вход был по паролю, попросите владельца задать пароль заново.':'Не получилось сохранить (GitHub '+(res.status||'?')+').'}
+/* every change re-reads the file first and applies itself to the fresh list, so two people editing do not overwrite each other */
+function commit(mut,message){
+  return serial(async()=>{
+    if(!S.token){msg('Чтобы сохранять, войдите по паролю.');return false}
     msg('Сохраняю…');
-    for(let a=0;a<2;a++){
-      let r;
-      try{r=await fetch(API(),{method:'PUT',headers:Object.assign(ghHeaders(),{'Content-Type':'application/json'}),
-        body:JSON.stringify(Object.assign({message,content:enc(body),branch:GH.branch},S.sha?{sha:S.sha}:{}))})}
-      catch(e){msg('Нет связи с GitHub, попробуйте ещё раз.');return false}
-      if(r.ok){const j=await r.json();S.sha=j.content&&j.content.sha;S.list=list;renderHotels();msg('Сохранено. У остальных обновится примерно через минуту.');return true}
-      if((r.status===409||r.status===422)&&a===0){const g=await getRemote();if(g.ok){S.sha=(await g.json()).sha;continue}if(g.status===404){S.sha=null;continue}}
-      msg(r.status===401||r.status===403||r.status===404?'GitHub не принял токен: проверьте, что у него есть доступ Contents: Read and write к репозиторию '+GH.repo+'.':'Не получилось сохранить (GitHub '+r.status+').');
-      return false}
-    return false};
-  const p=queue.then(run,run);queue=p.catch(()=>{});return p}
-function putHotel(h){const list=S.list.slice(),i=list.findIndex(x=>x.id===h.id);if(i<0)list.push(h);else list[i]=h;return commit(list,(i<0?'Добавлен отель: ':'Изменён отель: ')+h.name)}
-function delHotel(id){const h=S.list.find(x=>x.id===id);return commit(S.list.filter(x=>x.id!==id),'Удалён отель: '+(h?h.name:id))}
-function setToken(t){S.token=t;try{t?localStorage.setItem(TKEY,t):localStorage.removeItem(TKEY)}catch(e){}renderOwner()}
+    let res={ok:false};
+    for(let a=0;a<3;a++){
+      const cur=await readJSON(GH.path);
+      if(!cur||cur.sha===undefined){res={ok:false,why:'net'};break}
+      const base=Array.isArray(cur.data&&cur.data.hotels)?cur.data.hotels.filter(h=>h&&typeof h.id==='string'):[];
+      const list=mut(base.slice());
+      const body=JSON.stringify({updated:new Date().toISOString(),rates:{ZAR:+S.rates.ZAR,RUB:+S.rates.RUB,EUR:+S.rates.EUR},hotels:list},null,1);
+      res=await putFile(GH.path,body,message,cur.sha,false,true);
+      if(res.ok){S.sha=res.sha;S.list=list;renderHotels();msg('Сохранено. У остальных обновится примерно через минуту.');return true}
+      if(res.status!==409&&res.status!==422)break}
+    msg(failText(res));return false})}
+function putHotel(h){return commit(list=>{const i=list.findIndex(x=>x.id===h.id);if(i<0)list.push(h);else list[i]=h;return list},(S.list.some(x=>x.id===h.id)?'Изменён отель: ':'Добавлен отель: ')+h.name)}
+function delHotel(id){const h=S.list.find(x=>x.id===id);return commit(list=>list.filter(x=>x.id!==id),'Удалён отель: '+(h?h.name:id))}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!S.edit)loadData()});
+/* sign-in */
+async function verifyToken(t){
+  try{const r=await fetch('https://api.github.com/repos/'+GH.owner+'/'+GH.repo,{headers:ghHeaders(t)});
+    if(!r.ok)return r.status===401?'bad':'noaccess';const j=await r.json();return j.permissions&&j.permissions.push?'ok':'noaccess'}
+  catch(e){return'net'}}
+function setToken(t,via){S.token=t;S.via=via||null;try{t?localStorage.setItem(TKEY,JSON.stringify({t,via})):localStorage.removeItem(TKEY)}catch(e){}renderOwner()}
 function renderOwner(){
   const own=!!S.token;document.body.classList.toggle('ro',!own);
   $('#f').hidden=!own;$('#ownIn').hidden=!own;$('#ownOut').hidden=own;$('#repoName').textContent=GH.owner+'/'+GH.repo;
-  $('#store').textContent=own?'Изменения сохраняются в файл '+GH.path+' репозитория '+GH.owner+'/'+GH.repo+'.':'';
-  renderHotels()}
-$('#ownBtn').addEventListener('click',()=>{const b=$('#tokbox');b.hidden=!b.hidden;if(!b.hidden)$('#tok').focus()});
+  $('#pwSet').hidden=S.via!=='token';$('#pwbox').hidden=true;
+  $('#ownState').textContent=S.via==='token'?'Вы вошли токеном GitHub.':'Режим редактирования.';
+  $('#store').textContent='';renderHotels()}
+const tm=t=>{$('#tokMsg').textContent=t};
+$('#ownBtn').addEventListener('click',()=>{const b=$('#tokbox');b.hidden=!b.hidden;if(!b.hidden)$(($('#tokMode').hidden?'#pw':'#tok')).focus()});
+$('#toTok').addEventListener('click',()=>{$('#pwMode').hidden=true;$('#tokMode').hidden=false;tm('');$('#tok').focus()});
+$('#toPw').addEventListener('click',()=>{$('#tokMode').hidden=true;$('#pwMode').hidden=false;tm('');$('#pw').focus()});
 $('#ownExit').addEventListener('click',()=>{setToken(null);msg('')});
+async function pwLogin(){
+  const pw=$('#pw').value;if(!normPw(pw)){tm('Введите пароль.');return}
+  $('#pwGo').disabled=true;tm('Проверяю…');
+  try{
+    const r=await readJSON(GH.access);
+    if(!r){tm('Нет связи с GitHub.');return}
+    if(!r.data||!r.data.ct){tm('Пароль ещё не задан. Владелец задаёт его после входа токеном GitHub.');return}
+    let t;try{t=await openToken(r.data,pw)}catch(e){tm('Неверный пароль.');return}
+    const v=await verifyToken(t);
+    if(v==='net'){tm('Нет связи с GitHub.');return}
+    if(v!=='ok'){tm('Пароль верный, но сохранённый токен больше не действует. Владельцу нужно войти новым токеном и задать пароль заново.');return}
+    $('#pw').value='';tm('');$('#tokbox').hidden=true;setToken(t,'pw');loadData()
+  }finally{$('#pwGo').disabled=false}}
+$('#pwGo').addEventListener('click',pwLogin);
+$('#pw').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();pwLogin()}});
 $('#tokSave').addEventListener('click',async()=>{
-  const t=$('#tok').value.trim(),m=$('#tokMsg');if(!t){m.textContent='Вставьте токен.';return}
-  m.textContent='Проверяю…';
-  try{const r=await fetch('https://api.github.com/repos/'+GH.owner+'/'+GH.repo,{headers:ghHeaders(t)});
-    if(!r.ok){m.textContent=r.status===401?'GitHub не узнал этот токен.':'У токена нет доступа к репозиторию '+GH.owner+'/'+GH.repo+'.';return}
-    const j=await r.json();if(!(j.permissions&&j.permissions.push)){m.textContent='У этого аккаунта нет права записи в репозиторий.';return}
-  }catch(e){m.textContent='Нет связи с GitHub.';return}
-  $('#tok').value='';m.textContent='';$('#tokbox').hidden=true;setToken(t);loadData()});
+  const t=$('#tok').value.trim();if(!t){tm('Вставьте токен.');return}
+  tm('Проверяю…');const v=await verifyToken(t);
+  if(v!=='ok'){tm(v==='bad'?'GitHub не узнал этот токен.':v==='net'?'Нет связи с GitHub.':'У токена нет доступа на запись к репозиторию '+GH.owner+'/'+GH.repo+'.');return}
+  $('#tok').value='';tm('');$('#tokbox').hidden=true;setToken(t,'token');loadData()});
+$('#pwSet').addEventListener('click',()=>{const b=$('#pwbox');b.hidden=!b.hidden;if(!b.hidden)$('#pwNew').focus()});
+$('#pwSave').addEventListener('click',()=>serial(async()=>{
+  const pw=$('#pwNew').value,m=$('#pwMsg');
+  if(normPw(pw).length<12){m.textContent='Слишком короткий: нужно не меньше 12 символов.';return}
+  m.textContent='Шифрую и сохраняю…';
+  const box=await sealToken(S.token,pw);
+  const res=await putFile(GH.access,JSON.stringify(box,null,1),'Пароль для редактирования обновлён',null);
+  m.textContent=res.ok?'Готово. Теперь по этому паролю можно добавлять отели с любого устройства.':failText(res);
+  if(res.ok)$('#pwNew').value=''}));
+$('#pwOff').addEventListener('click',()=>serial(async()=>{
+  const m=$('#pwMsg');m.textContent='Отключаю…';
+  const res=await putFile(GH.access,'','Вход по паролю отключён',null,true);
+  m.textContent=res.ok?'Вход по паролю отключён. Тем, кто уже вошёл, отзовите токен на GitHub.':failText(res)}));
 
 /* ---------- map ---------- */
 const ABS=new URL('./',location.href).href;
@@ -538,7 +620,7 @@ function renderSummary(by){
 $('#blocks').addEventListener('click',async e=>{
   const b=e.target.closest('button[data-a]');if(!b)return;const id=b.dataset.id,h=S.list.find(x=>x.id===id);if(!h)return;
   const a=b.dataset.a;
-  if(a==='pick'){const was=!!h.chosen;await commit(S.list.map(o=>o.block===h.block?Object.assign({},o,{chosen:o.id===id?!was:false}):o),(was?'Снят выбор: ':'Выбран отель: ')+h.name)}
+  if(a==='pick'){const was=!!h.chosen;await commit(list=>list.map(o=>o.block===h.block?Object.assign({},o,{chosen:o.id===id?!was:false}):o),(was?'Снят выбор: ':'Выбран отель: ')+h.name)}
   else if(a==='map')showOnMap(id);
   else if(a==='place'){if(!map)return;S.placing=id;document.body.classList.add('placing');$('#map').scrollIntoView({behavior:'smooth',block:'center'});msg('Кликните по карте там, где стоит «'+h.name+'».')}
   else if(a==='edit'){S.edit=id;fillForm(h);$('#ftitle').textContent='Правка: '+h.name;$('#sv').textContent='Сохранить';$('#cx').hidden=false;$('#f').scrollIntoView({behavior:'smooth',block:'start'})}
@@ -548,7 +630,7 @@ $('#blocks').addEventListener('click',async e=>{
 /* ---------- rates ---------- */
 function renderRates(){['ZAR','RUB','EUR'].forEach(k=>{const el=$('#r'+k);if(document.activeElement!==el)el.value=S.rates[k]})}
 ['ZAR','RUB','EUR'].forEach(k=>$('#r'+k).addEventListener('change',async e=>{const v=+e.target.value;if(!(v>0))return;S.rates[k]=v;renderHotels();
-  if(S.token)await commit(S.list,'Курсы валют')}));
+  if(S.token)await commit(list=>list,'Курсы валют')}));
 
 /* ---------- boot ---------- */
 renderDays();
