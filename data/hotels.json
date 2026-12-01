@@ -8,7 +8,7 @@
  "hotels": [
   {
    "id": "mx4sncxg9y9vju",
-   "url": "https://www.booking.com/Share-fVffRU",
+   "url": "https://www.booking.com/hotel/za/parliament.ru.html?checkin=2027-01-02&checkout=2027-01-08&group_adults=2&no_rooms=1&group_children=0",
    "name": "9 On Barrack",
    "block": "ct1",
    "ci": "2027-01-02",
@@ -20,8 +20,8 @@
    "fc": false,
    "note": "",
    "chosen": false,
-   "lat": null,
-   "lng": null,
+   "lat": -33.9267,
+   "lng": 18.42144,
    "added": "2026-12-01T14:30:10.997Z"
   }
  ]
