@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T14:30:11.940Z",
+ "updated": "2026-12-01T14:45:36.863Z",
  "rates": {
   "ZAR": 16.9,
   "RUB": 82.5,
@@ -23,6 +23,24 @@
    "lat": -33.9267,
    "lng": 18.42144,
    "added": "2026-12-01T14:30:10.997Z"
+  },
+  {
+   "id": "mx4t76cyjkymga",
+   "url": "https://www.booking.com/hotel/za/stayeasy-cape-town-city-bowl.ru.html?aid=304142&label=gen173nr-10CC4oggI46AdIM1gEaAKIAQGYATO4AQfIAQ3YAQPoAQH4AQGIAgGoAgG4Atuxu9gGwAIB0gIkN2M3OGEzZTUtM2Y4Ni00MzRmLTg2M2MtMDY4ZThlMzVhOWNi2AIB4AIB&ucfs=1&arphpl=1&checkin=2027-01-02&checkout=2027-01-08&group_adults=2&req_adults=2&no_rooms=1&group_children=0&req_children=0&all_sr_blocks=377789001_120530079_2_1_0&highlighted_blocks=377789001_120530079_2_1_0&matching_block_id=377789001_120530079_2_1_0&sr_pri_blocks=377789001_120530079_2_1_0&from_list=1",
+   "name": "Stayeasy Cape Town City Bowl",
+   "block": "ct1",
+   "ci": "2027-01-02",
+   "co": "2027-01-08",
+   "price": 83769,
+   "cur": "RUB",
+   "kind": "total",
+   "bf": true,
+   "fc": false,
+   "note": "",
+   "chosen": false,
+   "lat": -33.91965,
+   "lng": 18.41931,
+   "added": "2026-12-01T14:45:35.602Z"
   }
  ]
 }
