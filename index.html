@@ -18,12 +18,12 @@
 --bg:light-dark(#fff,#0e181d);--ink:light-dark(#13202a,#e7eef1);--mute:light-dark(#55656f,#9cafb9);
 --line:light-dark(#dfe5e8,#25363f);--card:light-dark(#f5f7f8,#13222a);
 --pink:light-dark(#c42e60,#ff6b98);--blue:light-dark(#0f5d7d,#5ab5db);--wine:light-dark(#7d2a4c,#e48bab);--teal:light-dark(#0f6e69,#4cc5bb);
---road:light-dark(#13202a,#e7eef1)}
+--road:light-dark(#13202a,#e7eef1);--sand:light-dark(#8a6d2f,#d8b46a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 .ro .ha,.ro .pick,.ro .rates{display:none!important}
-.owner{margin-bottom:16px}
+.owner{margin:0}
 #ownOut,#ownIn{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .tokbox{flex-basis:100%;display:grid;gap:10px;max-width:680px;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}
 #tokMsg,#pwMsg{font-size:15px;color:var(--mute)}
@@ -83,8 +83,7 @@ h1{font-size:clamp(32px,4.6vw,48px);margin:0;text-wrap:balance}
 .mk{cursor:pointer;width:0;height:0}
 #mapload{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:5;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:6px 14px;font-size:14px;color:var(--mute);white-space:nowrap}
 .base{transform:translate(-50%,-140%);display:inline-block;white-space:nowrap;padding:3px 9px;border-radius:12px;color:#fff;font:600 14px "Barlow Condensed",sans-serif;box-shadow:0 1px 0 rgba(0,0,0,.25)}
-.b-ct{background:var(--blue)}.b-st{background:var(--wine);transform:translate(12px,-50%)}.b-pl{background:var(--teal)}
-.z-lo .b-st,.z-lo .hm{display:none}.z-lo .b-ct{transform:translate(-18%,-140%)}.z-lo .b-pl{transform:translate(-85%,-140%)}
+.z-lo .hm:not(.fm){display:none}
 :root .base{color:light-dark(#fff,#0e181d)}
 .hm{transform:translate(-50%,-50%);display:inline-block;white-space:nowrap;padding:2px 7px;border-radius:9px;background:var(--bg);border:2px solid var(--ink);font:600 13px Barlow,sans-serif;color:var(--ink)}
 .hm.on{background:var(--pink);border-color:var(--pink);color:#fff}
@@ -144,38 +143,112 @@ details.ai[open]{display:grid;gap:8px}
 .fine{font-size:14px;color:var(--mute);margin:16px 0 0}
 @media(max-width:900px){.stage{grid-template-columns:1fr}#map{height:50vh;min-height:320px}.days{height:auto;min-height:0;border-left:0;border-top:1px solid var(--line)}.bh{position:static}}
 @media(max-width:600px){.grid .wide{grid-column:auto}.ht{grid-template-columns:auto minmax(0,1fr)}.hp{grid-column:2;text-align:left}.legend{font-size:12px}}
+.editbar{padding:10px max(4vw,16px);border-top:1px solid var(--line);background:var(--bg)}
+body:not(.ro) .editbar{position:sticky;top:0;z-index:30;box-shadow:0 1px 0 var(--line)}
+#pstate{font-size:14px;color:var(--mute)}#pstate.bad{color:var(--pink)}
+.ro .own-only{display:none!important}
+.ptools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 16px}
+.ptools .hint{flex-basis:100%}
+.edh{margin:0;font-size:22px}
+#tripEd{margin-bottom:18px;max-width:none}
+.srow{display:grid;grid-template-columns:minmax(140px,1.2fr) 150px 150px minmax(160px,2fr) auto;gap:8px;align-items:end;padding:8px 0;border-top:1px solid var(--line)}
+.plan .pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,400px);gap:24px;align-items:start}
+.pdays{display:grid;gap:14px}
+.pday{border:1px solid var(--line);border-left:6px solid var(--m,var(--line));border-radius:14px;background:var(--bg);scroll-margin-top:80px}
+.pday>header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:start;padding:12px 14px 6px}
+.pdate{text-align:center;min-width:46px}.pdate b{display:block;font:600 34px/.95 "Barlow Condensed",Barlow,sans-serif}.pdate span{font-size:13px;color:var(--mute)}
+.ptitle h3{font-size:24px;margin:0}
+.ptitle input{font:600 22px/1.1 "Barlow Condensed",Barlow,sans-serif;padding:4px 8px;min-height:40px}
+.pmeta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14px;color:var(--mute);margin-top:4px}
+.pmeta select{width:auto;min-height:36px;padding:4px 8px;font-size:14px}
+.pmeta .tag{margin:0}
+.pnote{margin:0 14px 6px;font-size:15px;color:var(--mute)}
+textarea.pnote{display:block;width:calc(100% - 28px);min-height:40px;resize:vertical;color:var(--ink)}
+.pwarn{margin:0 14px 8px;font-size:14px;color:var(--pink)}
+.iw{margin:2px 0 0;font-size:14px;color:var(--pink)}
+.plist{list-style:none;margin:0;padding:0 8px 8px;min-height:44px}
+.pit{display:grid;grid-template-columns:32px 48px minmax(0,1fr);gap:2px 8px;padding:8px 6px;border-top:1px solid var(--line);align-items:start;background:var(--bg)}
+.ro .pit{grid-template-columns:48px minmax(0,1fr)}
+.pit.opt .pt b{font-weight:500}
+.ptm{font:600 17px/1.35 "Barlow Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums}
+.pit.opt .ptm{color:var(--mute)}
+.pt{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}.pt b{font-weight:600;font-size:16px}
+.pt .badge{margin:0}
+.cat{font-size:12px;color:var(--mute)}.c-tour,.c-event,.c-night{color:var(--pink)}.c-nature,.c-adv{color:var(--teal)}.c-beach,.c-culture{color:var(--blue)}.c-food,.c-wine{color:var(--wine)}
+.px{margin:2px 0 0;font-size:15px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.px.open{display:block}
+.pm{font-size:13px;color:var(--mute);margin-top:2px;overflow-wrap:anywhere}
+.pa{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pa button,.pa select{min-height:34px;padding:0 10px;border:1px solid var(--line);background:var(--bg);border-radius:17px;font-size:14px;width:auto}
+.pa select{max-width:180px}
+.pa button.warn{border-color:var(--pink);color:var(--pink)}
+.grip{width:32px;min-height:44px;border:0;background:none;color:var(--mute);cursor:grab;touch-action:none;font-size:18px;line-height:1;padding:0;border-radius:8px}
+.grip:hover{background:var(--card);color:var(--ink)}
+.dragging{opacity:.35}
+.ghost{position:fixed;z-index:100;pointer-events:none;box-shadow:0 10px 28px rgba(0,0,0,.28);border:1px solid var(--line);border-radius:10px;list-style:none;margin:0;opacity:.96}
+.dropline{height:0;border-top:3px solid var(--pink);margin:-1px 0;list-style:none}
+body.dnd,body.dnd *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+.padd{margin:0 14px 12px;min-height:40px;border:1px dashed var(--line);background:none;border-radius:20px;padding:0 14px;color:var(--blue)}
+.pday .empty{padding:2px 14px 12px}
+.pool{position:sticky;top:76px;border:1px solid var(--line);border-radius:14px;background:var(--card);display:flex;flex-direction:column;max-height:calc(100vh - 92px)}
+.ro .pool{top:16px;max-height:calc(100vh - 32px)}
+.poolhead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px 2px}
+.poolhead h3{font-size:24px;margin:0}#poolN{font-size:16px;color:var(--mute);font-family:Barlow,sans-serif;font-weight:500}
+.poolhint{padding:0 14px}
+.pfil{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px 4px}
+.chip{min-height:32px;padding:0 10px;border:1px solid var(--line);background:var(--bg);border-radius:16px;font-size:13px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#pq{margin:4px 14px 8px;width:calc(100% - 28px)}
+.pool .plist{overflow:auto;flex:1;padding:0 6px 8px;overscroll-behavior:contain}
+.pool .pit{background:var(--card);grid-template-columns:32px minmax(0,1fr)}.pool .ptm{display:none}.ro .pool .pit{grid-template-columns:minmax(0,1fr)}
+.pool .empty{list-style:none;padding:10px 8px}
+.book{margin-top:28px;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.book h3{font-size:24px;margin:0 0 6px}.book h3 .hint{font-family:Barlow,sans-serif;font-size:15px}
+.book ul{list-style:none;margin:0;padding:0}
+.bk{display:grid;grid-template-columns:28px 60px minmax(0,1fr);gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.bk.done b{text-decoration:line-through;color:var(--mute)}
+.bk input{width:20px;height:20px;min-height:20px;margin:0}
+.bx{width:18px;height:18px;border:2px solid var(--line);border-radius:4px}.bx.on{background:var(--teal);border-color:var(--teal)}
+.bd{color:var(--mute);font-variant-numeric:tabular-nums}
+.dlg{width:min(760px,calc(100vw - 20px));max-height:calc(100dvh - 20px);border:1px solid var(--line);border-radius:16px;padding:0;background:var(--bg);color:var(--ink)}
+.dlg::backdrop{background:rgba(8,16,20,.5)}
+.dlg form{display:grid;gap:12px;padding:18px}
+.dlg h3{font-size:26px;margin:0}
+.wds{border:1px solid var(--line);border-radius:10px;padding:4px 12px 6px;display:flex;flex-wrap:wrap;gap:2px 14px;margin:0}
+.wds legend{font-size:14px;color:var(--mute);padding:0 4px}
+.wds label,.chk{display:flex;flex-direction:row;gap:8px;align-items:center;color:var(--ink);font-size:15px;min-height:40px}
+.wds input,.chk input{width:20px;height:20px;min-height:20px;margin:0}
+.grid .chk{align-self:end}
+.hm.fm{background:var(--pink);border-color:var(--pink);color:#fff;transform:translate(-50%,-160%)}
+@media(max-width:1000px){.plan .pgrid{grid-template-columns:1fr}.pool,.ro .pool{position:static;max-height:none}.pool .plist{max-height:75vh}}
+@media(max-width:700px){.srow{grid-template-columns:1fr 1fr}.srow .wide{grid-column:1/-1}
+ .pday>header{grid-template-columns:auto minmax(0,1fr)}.pday>header .linkbtn{grid-column:2;justify-self:start;min-height:32px;padding:0}
+ .pit{grid-template-columns:30px 42px minmax(0,1fr);gap:2px 6px}.ro .pit{grid-template-columns:42px minmax(0,1fr)}.plist{padding:0 4px 6px}}
+.onmap{border:0;background:none;padding:0;color:var(--blue);text-decoration:underline dotted;text-underline-offset:3px;font-size:13px;min-height:24px;cursor:pointer}
+.onmap::before{content:'◉ ';text-decoration:none;font-size:11px}
+.dlg .grid .wide{grid-column:1/-1}
+@media(max-width:600px){#ownState{display:none}.editbar{padding:6px 12px}.editbar .btn{min-height:38px;padding:0 10px;font-size:15px}#ownIn{gap:6px 8px}#pstate{flex-basis:100%;font-size:13px}
+ .pa button,.pa select{min-height:32px;font-size:13px;padding:0 8px}.pa select{max-width:140px}.dlg form{padding:14px}}
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body class="ro">
 <header class="top">
   <div>
-    <h1>Кейптаун и Garden Route, 2–16 января</h1>
-    <div class="facts"><span><b>14 ночей</b>, 3 места ночёвки</span><span>Uber в городе, <b>машина 6–13 января</b></span><span>≈1&nbsp;300 км за рулём</span></div>
+    <h1 id="h1">Кейптаун и Garden Route</h1>
+    <div class="facts" id="facts"></div>
   </div>
   <div class="views" role="group" aria-label="Показать на карте">
     <button type="button" data-v="all" aria-pressed="true">Весь маршрут</button>
     <button type="button" data-v="ct" aria-pressed="false">Кейптаун и мыс</button>
-    <button type="button" data-v="st" aria-pressed="false">Стелленбос</button>
+    <button type="button" data-v="st" aria-pressed="false">Винные долины</button>
     <button type="button" data-v="gr" aria-pressed="false">Garden Route</button>
   </div>
 </header>
-<main>
-<div class="stage">
-  <div class="mapbox">
-    <div id="map" aria-label="Карта маршрута"></div>
-    <p class="maperr" id="maperr" hidden>Карта не загрузилась. План по дням — справа, отели — ниже.</p>
-    <div id="mapload" role="status" hidden></div>
-    <div class="legend" aria-hidden="true"><span><i class="k-active" style="border-color:var(--pink)"></i>активный день</span><span><i style="border-color:var(--blue)"></i>ленивый</span><span><i class="l-road"></i>на машине</span><span><i class="l-road" style="border-top-style:dotted"></i>Uber</span></div>
-  </div>
-  <div class="days" id="days" aria-label="План по дням"></div>
-</div>
-
-<section class="band" id="stay">
- <div class="wrap">
-  <div class="stayhead"><h2>Жильё</h2><p class="sum" id="sum" aria-live="polite"></p></div>
+<div class="editbar" id="editbar">
   <div class="owner">
-    <div id="ownOut"><span class="hint">Добавлять и менять варианты можно по паролю.</span><button type="button" class="btn" id="ownBtn">Ввести пароль</button>
+    <div id="ownOut"><span class="hint">Менять план и жильё можно по паролю.</span><button type="button" class="btn" id="ownBtn">Ввести пароль</button>
       <div id="tokbox" class="tokbox" hidden>
         <div id="pwMode" class="stackf">
           <label>Пароль<input id="pw" type="password" autocomplete="current-password" spellcheck="false" placeholder="Кодовое слово или фраза"></label>
@@ -189,7 +262,7 @@ details.ai[open]{display:grid;gap:8px}
         <span id="tokMsg" role="status"></span>
       </div>
     </div>
-    <div id="ownIn" hidden><span class="hint" id="ownState">Режим редактирования.</span><button type="button" class="btn" id="pwSet" hidden>Пароль для друзей</button><button type="button" class="btn" id="ownExit">Выйти</button>
+    <div id="ownIn" hidden><span class="hint" id="ownState">Режим редактирования.</span><span id="pstate" role="status"></span><button type="button" class="btn" id="pretry" hidden>Сохранить ещё раз</button><button type="button" class="btn" id="undo" disabled>Отменить</button><button type="button" class="btn" id="pwSet" hidden>Пароль для друзей</button><button type="button" class="btn" id="ownExit">Выйти</button>
       <div id="pwbox" class="tokbox" hidden>
         <label>Новый пароль<input id="pwNew" type="password" autocomplete="new-password" spellcheck="false" placeholder="Например, три-четыре случайных слова"></label>
         <p class="hint">Сам пароль нигде не хранится: в репозиторий попадает только ваш токен, зашифрованный этим паролем. Файл с ним публичный, поэтому короткий пароль можно подобрать — берите не меньше 12 символов, лучше 3–4 случайных слова. Регистр букв не важен.</p>
@@ -197,6 +270,55 @@ details.ai[open]{display:grid;gap:8px}
       </div>
     </div>
   </div>
+</div>
+<main>
+<div class="stage">
+  <div class="mapbox">
+    <div id="map" aria-label="Карта маршрута"></div>
+    <p class="maperr" id="maperr" hidden>Карта не загрузилась. План по дням — справа и ниже, отели — в самом конце.</p>
+    <div id="mapload" role="status" hidden></div>
+    <div class="legend" aria-hidden="true"><span><i style="border-color:var(--pink)"></i>активный день</span><span><i style="border-color:var(--blue)"></i>ленивый</span><span><i style="border-color:var(--teal)"></i>выезд</span><span><i class="l-road"></i>на машине</span><span><i class="l-road" style="border-top-style:dotted"></i>Uber</span></div>
+  </div>
+  <div class="days" id="days" aria-label="План по дням"></div>
+</div>
+
+<section class="band plan" id="plan">
+ <div class="wrap">
+  <div class="stayhead"><h2>План по дням</h2><p class="sum" id="psum" aria-live="polite"></p></div>
+  <div class="ptools">
+    <button type="button" class="btn" id="pTrip" hidden>Даты и ночёвки</button>
+    <button type="button" class="btn" id="pIcs">Скачать в календарь</button>
+    <p class="hint own-only">Перетаскивайте события за ⋮⋮ между днями и в копилку или выбирайте день в списке «Перенести». Стрелки на клавиатуре тоже двигают. Ctrl+Z — отменить.</p>
+  </div>
+  <div id="tripEd" class="tokbox" hidden>
+    <h3 class="edh">Даты поездки и ночёвки</h3>
+    <div class="grid">
+      <label>Прилёт<input id="tF" type="date"></label><label>Время прилёта<input id="tFa" type="time"></label>
+      <label>Вылет<input id="tT" type="date"></label><label>Время вылета<input id="tTd" type="time"></label>
+      <label>Сколько нас<input id="tN" type="number" min="1" max="20"></label><label class="wide">Название поездки<input id="tTi"></label>
+    </div>
+    <p class="hint">Ночёвка «с 4 по 11» — это ночи с 4-го на 5-е и до ночи с 10-го на 11-е. Если вылет ночью, последняя ночёвка заканчивается в день вылета. Место из подсказок сразу встанет на карту, другое найдём по названию.</p>
+    <div id="srows"></div>
+    <div class="actions"><button type="button" class="btn" id="sAdd">+ Ночёвка</button><button type="button" class="btn primary" id="tSave">Сохранить</button><button type="button" class="btn" id="tCancel">Отмена</button><span id="tMsg" class="hint" role="status"></span></div>
+    <datalist id="placeList"></datalist>
+  </div>
+  <div class="pgrid">
+    <div class="pdays" id="pdays"></div>
+    <aside class="pool" aria-labelledby="poolh">
+      <div class="poolhead"><h3 id="poolh">Копилка идей <span id="poolN"></span></h3><button type="button" class="btn" id="pAdd" hidden>+ Идея</button></div>
+      <p class="hint poolhint">Что пока не влезло в дни: экскурсии, события, бары, запасные варианты.</p>
+      <div class="pfil" id="pfil"></div>
+      <input id="pq" type="search" placeholder="Поиск по копилке" aria-label="Поиск по копилке">
+      <ul class="plist dz" id="plist" data-d=""></ul>
+    </aside>
+  </div>
+  <section class="book" aria-labelledby="bookh"><h3 id="bookh">Что забронировать <span id="bsum" class="hint"></span></h3><ul id="blist"></ul></section>
+ </div>
+</section>
+
+<section class="band" id="stay">
+ <div class="wrap">
+  <div class="stayhead"><h2>Жильё</h2><p class="sum" id="sum" aria-live="polite"></p></div>
   <form class="add" id="f" autocomplete="off" hidden>
     <h3 id="ftitle">Добавить вариант</h3>
     <label>Ссылка на Booking или Airbnb<input id="u" type="url" inputmode="url" placeholder="https://www.booking.com/hotel/za/…"></label>
@@ -228,55 +350,51 @@ details.ai[open]{display:grid;gap:8px}
  </div>
 </section>
 </main>
+<dialog id="dlg" class="dlg" aria-labelledby="dlgT"><form id="dlgf" autocomplete="off" novalidate>
+  <h3 id="dlgT">Событие</h3>
+  <div class="grid">
+    <label class="wide">Название<input id="eT" required></label>
+    <label class="wide">День<select id="eD"></select></label>
+    <label>Время<input id="eTm" type="time"></label>
+    <label>Категория<select id="eC"></select></label>
+    <label>Бронь<select id="eBk"><option value="0">не нужна</option><option value="1">нужно забронировать</option><option value="2">забронировано</option></select></label>
+    <label>Длится, минут<input id="eDur" type="number" min="0" step="15" inputmode="numeric"></label>
+  </div>
+  <label>Описание<textarea id="eX" rows="3"></textarea></label>
+  <label>Ссылка<input id="eU" type="url" inputmode="url" placeholder="https://…"></label>
+  <div class="grid">
+    <label>Цена<input id="eP" type="number" min="0" step="any" inputmode="decimal"></label>
+    <label>Валюта<select id="ePc"><option value="ZAR">R, рэнд</option><option value="USD">$, доллар</option><option value="EUR">€, евро</option><option value="RUB">₽, рубль</option></select></label>
+    <label>Цена указана<select id="ePp"><option value="p">с человека</option><option value="g">за группу</option></select></label>
+    <label class="chk"><input type="checkbox" id="ePf">это «от»</label>
+  </div>
+  <div class="geo">
+    <div class="geoq"><label>Место<input id="eQ" placeholder="Название места или адрес"></label><button type="button" class="btn" id="eFind">Найти</button></div>
+    <p class="hint" id="eGeo"></p>
+    <ul class="geores" id="eRes" hidden></ul>
+    <div class="actions"><button type="button" class="linkbtn" id="ePick">Указать на карте</button><button type="button" class="linkbtn" id="eNoPlace">Без места</button></div>
+  </div>
+  <fieldset class="wds" id="eWd"><legend>Работает только по дням (пусто — каждый день)</legend>
+    <label><input type="checkbox" value="0">пн</label><label><input type="checkbox" value="1">вт</label><label><input type="checkbox" value="2">ср</label><label><input type="checkbox" value="3">чт</label><label><input type="checkbox" value="4">пт</label><label><input type="checkbox" value="5">сб</label><label><input type="checkbox" value="6">вс</label>
+  </fieldset>
+  <div class="grid">
+    <label>Проходит с<input id="eOn1" type="date"></label><label>по<input id="eOn2" type="date"></label>
+    <label class="wide">Чья идея<input id="eSrc" list="srcList" placeholder="созвон, Денис, план друга…"></label>
+  </div>
+  <datalist id="srcList"><option value="созвон"><option value="Денис"><option value="план друга"><option value="план"></datalist>
+  <label class="chk"><input type="checkbox" id="eOpt">По желанию — можно пропустить</label>
+  <div class="actions"><button type="submit" class="btn primary" id="eSave">Сохранить</button><button type="button" class="btn" id="eCancel">Отмена</button><button type="button" class="btn" id="eDel">Удалить</button><span id="eMsg" class="hint" role="status"></span></div>
+</form></dialog>
+
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const BLOCKS=[
- {id:'ct1',name:'Кейптаун',dates:'2–8 января',from:'2027-01-02',to:'2027-01-08',n:6,c:'var(--blue)',base:'ct',area:'Gardens или De Waterkant'},
- {id:'st',name:'Стелленбос',dates:'8–10 января',from:'2027-01-08',to:'2027-01-10',n:2,c:'var(--wine)',base:'st',area:'центр или винная ферма, с бассейном'},
- {id:'pl',name:'Плеттенберг-Бей',dates:'10–13 января',from:'2027-01-10',to:'2027-01-13',n:3,c:'var(--teal)',base:'pl',area:'рядом с Robberg или Lookout Beach'},
- {id:'ct2',name:'Кейптаун',dates:'13–16 января',from:'2027-01-13',to:'2027-01-16',n:3,c:'var(--blue)',base:'ct',area:'Gardens, De Waterkant или у моря'}];
-const BASES={ct:[-33.918,18.42,'Кейптаун · 6+3 ночи'],st:[-33.936,18.861,'Стелленбос · 2 ночи'],pl:[-34.053,23.372,'Плетт · 3 ночи']};
-const P={air:[-33.969,18.597,'Аэропорт'],dw:[-33.915,18.417,'De Waterkant'],kloof:[-33.931,18.411,'Kloof Street'],clif:[-33.940,18.377,'Clifton'],
- kirst:[-33.988,18.433,'Kirstenbosch'],bokaap:[-33.921,18.415,'Бо-Кап'],table:[-33.958,18.403,'Столовая гора'],camps:[-33.951,18.377,'Camps Bay'],
- va:[-33.904,18.421,'V&A Waterfront'],beta:[-33.962,18.374,'Beta Beach'],mnel:[-33.932,18.414,'Mount Nelson'],kc:[-33.950,18.396,'Kloof Corner'],
- lland:[-34.006,18.341,'Llandudno'],hout:[-34.047,18.355,'Hout Bay'],chap:[-34.088,18.360,"Chapman's Peak"],cp:[-34.357,18.497,'Cape Point'],
- bould:[-34.197,18.451,'Boulders, пингвины'],kalk:[-34.128,18.449,'Kalk Bay'],lion:[-33.935,18.389,"Lion's Head"],zeitz:[-33.908,18.423,'Zeitz MOCAA'],
- baby:[-33.824,18.927,'Babylonstoren'],stel:[-33.936,18.861,'Стелленбос'],water:[-33.997,18.869,'Waterford'],ernie:[-34.004,18.858,'Ernie Els'],
- tok:[-33.919,18.918,'Tokara'],botl:[-34.031,22.139,'Botlierskop, сафари'],plett:[-34.053,23.372,'Плеттенберг-Бей'],robb:[-34.103,23.396,'Robberg'],
- look:[-34.063,23.381,'Lookout Beach'],nv:[-33.979,23.56,"Nature's Valley"],wild:[-33.994,22.578,'Wilderness'],muiz:[-34.108,18.47,'Muizenberg'],
- sea:[-33.913,18.388,'Набережная Sea Point'],norval:[-34.031,18.439,'Norval Foundation'],ocfm:[-33.902,18.411,'Рынок Oranjezicht']};
-const N2=[[-34.08,18.85],[-34.15,18.93],[-34.15,19.02],[-34.23,19.43],[-34.15,19.91],[-34.03,20.44],[-34.09,20.96],[-34.09,21.26],[-34.2,21.58],[-34.12,22.1]];
-const N2E=[[-33.97,22.46],[-33.994,22.578],[-34.02,22.8],[-34.04,23.05]];
-const pt=k=>P[k].slice(0,2);
-const ROUTES={
- cape:['dw','camps','lland','hout','chap',[-34.13,18.375],[-34.2,18.375],'cp',[-34.19,18.435],'bould',[-34.137,18.432],'kalk','muiz',[-34.02,18.47],'dw'],
- stel:['dw',[-33.89,18.6],[-33.85,18.8],'baby','stel'],
- east:['stel',...N2,'botl',...N2E,'plett'],
- west:['plett',...N2E.slice().reverse(),'wild',...N2.slice().reverse(),[-34.03,18.72],'air','dw']};
-const DAYS=[
- {d:2,w:'сб',t:'Прилёт вечером',k:'road',b:'ct1',s:['air','dw'],x:'Uber из аэропорта около 20 минут, ужин рядом и спать.'},
- {d:3,w:'вс',t:'Первый день и концерт в Kirstenbosch',k:'lazy',b:'ct1',s:['clif','kirst','kloof'],x:'Отоспаться, пляж Clifton. Вечером концерт на газоне (ворота в 16:00), ужин на Kloof Street.'},
- {d:4,w:'пн',t:'Обзорная экскурсия и Столовая гора',k:'active',b:'ct1',s:['bokaap','table','camps'],x:'Весь день с русскоязычным гидом, закат и ужин в Camps Bay.'},
- {d:5,w:'вт',t:'Пляж, чай, закат',k:'lazy',b:'ct1',s:['va','beta','mnel','kc'],x:'Завтрак в Tashas, Beta Beach, послеобеденный чай в Mount Nelson, закат на Kloof Corner.'},
- {d:6,w:'ср',t:'Мыс Доброй Надежды и пингвины',k:'active',b:'ct1',s:['camps','chap','cp','bould','kalk'],r:'cape',x:'Забираем машину. Chapman’s Peak, Cape Point, пингвины на Boulders, мидии в Kalk Bay.'},
- {d:7,w:'чт',t:'Рассвет на Lion’s Head',k:'active',b:'ct1',s:['lion','clif','zeitz'],x:'Выход около 04:45, потом доспать и на пляж. Вечером Zeitz MOCAA.'},
- {d:8,w:'пт',t:'Переезд в Стелленбос',k:'lazy',b:'st',s:['baby','stel'],r:'stel',x:'Сад и обед в Babylonstoren, вечер у бассейна, ужин в центре пешком.'},
- {d:9,w:'сб',t:'Винный день без руля',k:'active',b:'st',s:['water','ernie','tok'],x:'Waterford и Ernie Els на такси, ужин в Tokara с видом на долину.'},
- {d:10,w:'вс',t:'Дорога и сафари в Botlierskop',k:'road',b:'pl',s:['botl','plett'],r:'east',x:'Около 4 часов до заповедника, сафари в 13:00, потом 1,5 часа до Плетта.'},
- {d:11,w:'пн',t:'Robberg и тёплый океан',k:'active',b:'pl',s:['robb','look'],x:'Кольцевая тропа в заповеднике, потом пляж: вода около 21°.'},
- {d:12,w:'вт',t:'Nature’s Valley',k:'lazy',b:'pl',s:['nv'],x:'Лагуна и длинный пустой пляж, по желанию каяк.'},
- {d:13,w:'ср',t:'Обратно в Кейптаун',k:'road',b:'ct2',s:['wild','air'],r:'west',x:'Около 6 часов по N2, обед в Wilderness или Моссел-Бее, машину сдать в аэропорту.'},
- {d:14,w:'чт',t:'Пляжный день',k:'lazy',b:'ct2',s:['clif','muiz','sea'],x:'Clifton или Camps Bay по ветру, по желанию сёрфинг в Muizenberg, закат на набережной Sea Point.'},
- {d:15,w:'пт',t:'Сады, искусство, финал',k:'active',b:'ct2',s:['kirst','norval','dw'],x:'Kirstenbosch и Norval Foundation, прощальный ужин, вечер в барах De Waterkant.'},
- {d:16,w:'сб',t:'Отлёт',k:'road',b:'ct2',s:['ocfm','air'],x:'Если рейс не утренний — завтрак на рынке Oranjezicht, потом Uber в аэропорт.'}];
-const KIND={active:'активный',lazy:'ленивый',road:'дорога'};
 const VIEWS={all:[[-34.42,18.2],[-33.72,23.62]],ct:[[-34.37,18.3],[-33.88,18.62]],st:[[-34.03,18.8],[-33.8,18.96]],gr:[[-34.15,21.95],[-33.93,23.62]]};
 const MON=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
 const dfmt=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?(+m[3])+' '+MON[+m[2]-1]:''};
-const nightsOf=h=>{const a=Date.parse(h.ci),b=Date.parse(h.co);if(a&&b&&b>a)return Math.round((b-a)/864e5);const bl=BLOCKS.find(x=>x.id===h.block);return bl?bl.n:1};
+const nightsOf=h=>{const a=Date.parse(h.ci),b=Date.parse(h.co);if(a&&b&&b>a)return Math.round((b-a)/864e5);const bl=blocks().find(x=>x.id===h.block);return bl?bl.n:1};
 const NF=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0});
 const money=(v,c)=>{const n=NF.format(Math.round(v));return c==='USD'?'$'+n:c==='EUR'?'€'+n:c==='RUB'?n+' ₽':'R '+n};
 
@@ -369,7 +487,7 @@ function renderOwner(){
   $('#f').hidden=!own;$('#ownIn').hidden=!own;$('#ownOut').hidden=own;$('#repoName').textContent=GH.owner+'/'+GH.repo;
   $('#pwSet').hidden=S.via!=='token';$('#pwbox').hidden=true;
   $('#ownState').textContent=S.via==='token'?'Вы вошли токеном GitHub.':'Режим редактирования.';
-  $('#store').textContent='';renderHotels()}
+  $('#store').textContent='';renderPlanAll()}
 const tm=t=>{$('#tokMsg').textContent=t};
 $('#ownBtn').addEventListener('click',()=>{const b=$('#tokbox');b.hidden=!b.hidden;if(!b.hidden)$(($('#tokMode').hidden?'#pw':'#tok')).focus()});
 $('#toTok').addEventListener('click',()=>{$('#pwMode').hidden=true;$('#tokMode').hidden=false;tm('');$('#tok').focus()});
@@ -411,7 +529,7 @@ $('#pwOff').addEventListener('click',()=>serial(async()=>{
 
 /* ---------- map ---------- */
 const ABS=new URL('./',location.href).href;
-const PAL={light:{ink:'#13202a',bg:'#ffffff',pink:'#c42e60',blue:'#0f5d7d',mute:'#55656f'},dark:{ink:'#e7eef1',bg:'#0e181d',pink:'#ff6b98',blue:'#5ab5db',mute:'#9cafb9'}};
+const PAL={light:{ink:'#13202a',bg:'#ffffff',pink:'#c42e60',blue:'#0f5d7d',teal:'#0f6e69',mute:'#55656f'},dark:{ink:'#e7eef1',bg:'#0e181d',pink:'#ff6b98',blue:'#5ab5db',teal:'#4cc5bb',mute:'#9cafb9'}};
 const COVER=[[[17.6,-35.0,24.1,-33.2],10],[[18.28,-34.40,18.72,-33.80],13],[[18.34,-34.06,18.52,-33.88],14],[[18.41,-34.22,18.50,-34.08],14],[[18.44,-34.37,18.52,-34.33],14],
  [[18.55,-34.10,19.05,-33.75],13],[[18.82,-33.96,18.90,-33.90],14],[[18.55,-34.35,20.6,-33.90],12],[[20.6,-34.30,22.2,-33.95],12],[[22.2,-34.12,23.65,-33.85],12],
  [[22.08,-34.08,22.20,-33.99],13],[[22.54,-34.03,22.63,-33.96],13],[[23.28,-34.14,23.64,-33.93],13],[[23.33,-34.12,23.43,-34.03],14],[[23.53,-34.00,23.59,-33.96],14]];
@@ -419,7 +537,7 @@ const zAt=(lng,lat)=>COVER.reduce((m,[b,z])=>lng>=b[0]&&lng<=b[2]&&lat>=b[1]&&la
 const capAt=(lng,lat)=>{const z=zAt(lng,lat);return z>=14?17:z+.95};
 const capFor=b=>Math.min(capAt(b[0][0],b[0][1]),capAt(b[1][0],b[1][1]),capAt((b[0][0]+b[1][0])/2,(b[0][1]+b[1][1])/2));
 const flavor=()=>{const t=document.documentElement.dataset.theme;return t?(t==='dark'?'dark':'light'):(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')};
-let map=null,mapReady=false,LAYERS=null,RGEO={},baseMarkers=[],hotelMarkers=[],curFl=null;
+let map=null,mapReady=false,LAYERS=null,RGEO={},baseMarkers=[],hotelMarkers=[],curFl=null,focusMarker=null;
 /* map data ships with the page as JSON chunks (base64 gzip vector tiles), loaded only when a zone and zoom need them */
 const CHUNKS=new Set(["base", "cpt-11", "cpt-12", "cpt-13", "cpt-14", "n2e-11", "n2e-12", "n2e-13", "n2w-11", "n2w-12", "plt-11", "plt-12", "plt-13", "plt-14", "wine-11", "wine-12", "wine-13", "wine-14"]),chunkCache={};let pending=0;
 const regionOf=(z,x)=>{const lon=(x+.5)/2**z*360-180;return lon<18.75?'cpt':lon<19.1?'wine':lon<21?'n2w':lon<22.9?'n2e':'plt'};
@@ -443,14 +561,21 @@ async function fontProto(params){
 function loading(t){const el=$('#mapload');if(!el)return;if(t){el.hidden=false;el.textContent=t}else el.hidden=true}
 function buildStyle(fl){return{version:8,glyphs:'tripfont://{fontstack}/{range}',sprite:ABS+'sprites/'+fl,
   sources:{protomaps:{type:'vector',tiles:['trip://{z}/{x}/{y}'],minzoom:0,maxzoom:14,bounds:[17.6,-35.0,24.1,-33.2],attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}},layers:LAYERS[fl]}}
-const ll=x=>typeof x==='string'?[P[x][1],P[x][0]]:[x[1],x[0]];
 function overlayData(){
   const lines=[],pts=[];
-  DAYS.forEach((d,i)=>{
-    const c=RGEO[i]||(d.r?ROUTES[d.r]:d.s).map(ll);
-    if(c.length>1)lines.push({type:'Feature',properties:{day:i,car:d.r?1:0},geometry:{type:'LineString',coordinates:c}});
-    d.s.forEach(k=>pts.push({type:'Feature',properties:{day:i,kind:d.k,name:P[k][2]},geometry:{type:'Point',coordinates:ll(k)}}))});
+  tripDays().forEach(d=>{
+    const its=dayItems(d),k=(S.plan.days[d]||{}).k||'lazy',geo=its.filter(i=>typeof i.lat==='number'&&typeof i.lng==='number');
+    const rs=[...new Set(its.map(i=>i.r).filter(r=>r&&RGEO[r]))];
+    rs.forEach(r=>lines.push({type:'Feature',properties:{day:d,car:r==='air'?0:1},geometry:{type:'LineString',coordinates:RGEO[r]}}));
+    if(!rs.some(r=>r!=='air')&&geo.length>1)lines.push({type:'Feature',properties:{day:d,car:0},geometry:{type:'LineString',coordinates:geo.map(i=>[i.lng,i.lat])}});
+    geo.forEach(i=>pts.push({type:'Feature',properties:{day:d,kind:k,name:i.t},geometry:{type:'Point',coordinates:[i.lng,i.lat]}}))});
   return{lines:{type:'FeatureCollection',features:lines},pts:{type:'FeatureCollection',features:pts}}}
+function refreshOverlay(){if(!mapReady)return;const od=overlayData();map.getSource('trip-lines').setData(od.lines);map.getSource('trip-pts').setData(od.pts);applySel()}
+function refreshBaseMarkers(){
+  if(!map)return;baseMarkers.forEach(m=>m.remove());baseMarkers=[];const g={};
+  blocks().forEach(b=>{if(typeof b.lat!=='number')return;const k=b.name+'|'+b.lat+'|'+b.lng;(g[k]=g[k]||[]).push(b)});
+  Object.values(g).forEach(bs=>{const b=bs[0],ns=bs.map(x=>x.n),lab=b.name+' · '+ns.join('+')+' '+plural(ns[ns.length-1],'ночь','ночи','ночей').split(' ')[1];
+    baseMarkers.push(htmlMarker('<span class="base" style="background:'+b.c+'">'+esc(lab)+'</span>',[b.lng,b.lat],()=>{const el=document.getElementById('blk-'+b.id);el&&el.scrollIntoView({behavior:'smooth',block:'start'})}))})}
 function addOverlays(){
   const c=PAL[curFl],od=overlayData(),round={'line-join':'round','line-cap':'round'};
   map.addSource('trip-lines',{type:'geojson',data:od.lines});
@@ -459,19 +584,19 @@ function addOverlays(){
   map.addLayer({id:'trip-car',type:'line',source:'trip-lines',filter:['==',['get','car'],1],layout:round,paint:{'line-color':c.ink,'line-width':['interpolate',['linear'],['zoom'],7,2.5,13,5]}});
   map.addLayer({id:'trip-uber',type:'line',source:'trip-lines',filter:['==',['get','day'],-1],layout:round,paint:{'line-color':c.pink,'line-width':3.5,'line-dasharray':[0.1,2]}});
   map.addLayer({id:'trip-pts',type:'circle',source:'trip-pts',paint:{'circle-radius':['interpolate',['linear'],['zoom'],7,4,13,8],'circle-color':c.bg,'circle-stroke-width':2.5,
-    'circle-stroke-color':['match',['get','kind'],'active',c.pink,'lazy',c.blue,c.mute]}});
+    'circle-stroke-color':['match',['get','kind'],'active',c.pink,'lazy',c.blue,'trip',c.teal,c.mute]}});
   map.addLayer({id:'trip-labels',type:'symbol',source:'trip-pts',filter:['==',['get','day'],-1],
     layout:{'text-field':['get','name'],'text-font':['NotoMedium'],'text-size':14,'text-anchor':'bottom','text-offset':[0,-.9],'text-max-width':10},
     paint:{'text-color':c.ink,'text-halo-color':c.bg,'text-halo-width':2}});
   mapReady=true;applySel()}
 function applySel(){
   if(!mapReady)return;
-  const s=S.sel===null?-1:S.sel,c=PAL[curFl],on=['==',['get','day'],s],dim=s<0?1:['case',on,1,.2];
+  const s=S.sel||'',c=PAL[curFl],on=['==',['get','day'],s],dim=s?['case',on,1,.2]:1;
   map.setFilter('trip-uber',['all',['==',['get','car'],0],on]);
   map.setFilter('trip-labels',on);
   map.setPaintProperty('trip-car','line-opacity',dim);
-  map.setPaintProperty('trip-car','line-color',s<0?c.ink:['case',on,c.pink,c.ink]);
-  map.setPaintProperty('trip-casing','line-opacity',s<0?.9:['case',on,.9,0]);
+  map.setPaintProperty('trip-car','line-color',s?['case',on,c.pink,c.ink]:c.ink);
+  map.setPaintProperty('trip-casing','line-opacity',s?['case',on,.9,0]:.9);
   map.setPaintProperty('trip-pts','circle-opacity',dim);map.setPaintProperty('trip-pts','circle-stroke-opacity',dim)}
 function htmlMarker(html,at,onClick){
   const el=document.createElement('div');el.className='mk';el.innerHTML=html;
@@ -495,10 +620,11 @@ async function initMap(){
   map.on('moveend',()=>{const c=map.getCenter(),cap=capAt(c.lng,c.lat);if(map.getZoom()>cap+.01)map.easeTo({zoom:cap,duration:300})});
   map.on('click','trip-pts',e=>{const f=e.features&&e.features[0];if(f)selectDay(f.properties.day,true)});
   map.on('mouseenter','trip-pts',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','trip-pts',()=>map.getCanvas().style.cursor='');
-  map.on('click',e=>{if(!S.placing)return;const h=S.list.find(x=>x.id===S.placing);S.placing=null;document.body.classList.remove('placing');
-    if(h){putHotel(Object.assign({},h,{lat:+e.lngLat.lat.toFixed(5),lng:+e.lngLat.lng.toFixed(5)}));msg('Место отеля сохранено.')}});
-  Object.entries(BASES).forEach(([k,v])=>baseMarkers.push(htmlMarker('<span class="base b-'+k+'">'+esc(v[2])+'</span>',[v[1],v[0]],
-    ()=>document.getElementById('blk-'+(k==='ct'?'ct1':k)).scrollIntoView({behavior:'smooth',block:'start'}))));
+  map.on('click',e=>{const pl=S.placing;if(!pl)return;S.placing=null;document.body.classList.remove('placing');
+    const lat=+e.lngLat.lat.toFixed(5),lng=+e.lngLat.lng.toFixed(5);
+    if(pl.type==='hotel'){const h=S.list.find(x=>x.id===pl.id);if(h){putHotel(Object.assign({},h,{lat,lng}));msg('Место отеля сохранено.')}}
+    else if(pl.type==='dlg'&&S.dlg){S.dlg.lat=lat;S.dlg.lng=lng;S.dlg.pn=S.dlg.pn||'';ps('');dlg.showModal();dlgGeo('Место выбрано на карте.',true)}});
+  refreshBaseMarkers();refreshOverlay();
   renderHotelMarkers();
   const re=()=>{const f=flavor();if(f!==curFl&&LAYERS){curFl=f;mapReady=false;map.setStyle(buildStyle(f))}};
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',re);
@@ -508,14 +634,14 @@ const toB=b=>[[b[0][1],b[0][0]],[b[1][1],b[1][0]]];
 function setView(v){
   document.querySelectorAll('.views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
   if(map){const b=toB(VIEWS[v]);map.fitBounds(b,{padding:28,maxZoom:capFor(b),duration:700})}}
-function selectDay(i,fromMap){
-  S.sel=(i===null||(S.sel===i&&!fromMap))?null:i;
-  document.querySelectorAll('.day').forEach((b,j)=>b.setAttribute('aria-pressed',j===S.sel));
-  applySel();
-  if(S.sel===null){if(i!==null||!fromMap)setView('all');return}
+function selectDay(d,fromMap){
+  S.sel=(!d||(S.sel===d&&!fromMap))?null:d;
+  document.querySelectorAll('.day').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===S.sel));
+  applySel();if(focusMarker){focusMarker.remove();focusMarker=null}
+  if(!S.sel){if(d||!fromMap)setView('all');return}
   document.querySelectorAll('.views button').forEach(b=>b.setAttribute('aria-pressed','false'));
-  const d=DAYS[S.sel],cs=[...(RGEO[S.sel]||(d.r?ROUTES[d.r]:[]).map(ll)),...d.s.map(ll)];
-  if(map){const w=Math.min(...cs.map(c=>c[0])),e=Math.max(...cs.map(c=>c[0])),s=Math.min(...cs.map(c=>c[1])),n=Math.max(...cs.map(c=>c[1]));
+  const its=dayItems(S.sel),cs=[...new Set(its.map(i=>i.r).filter(r=>r&&RGEO[r]))].flatMap(r=>RGEO[r]).concat(its.filter(i=>typeof i.lat==='number').map(i=>[i.lng,i.lat]));
+  if(map&&cs.length){const w=Math.min(...cs.map(c=>c[0])),e=Math.max(...cs.map(c=>c[0])),s=Math.min(...cs.map(c=>c[1])),n=Math.max(...cs.map(c=>c[1]));
     const b=[[w,s],[e,n]];map.fitBounds(b,{padding:{top:70,bottom:50,left:60,right:60},maxZoom:Math.min(cs.length>1?14:13,capFor(b)),duration:700})}
   if(!fromMap&&matchMedia('(max-width:900px)').matches)$('#map').scrollIntoView({behavior:'smooth',block:'start'});
   if(fromMap){const el=document.getElementById('day-'+S.sel);el&&el.scrollIntoView({block:'nearest',behavior:'smooth'})}
@@ -537,15 +663,6 @@ function showOnMap(id){
   const el=m.getElement().querySelector('.hm');if(el){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
   $('#map').scrollIntoView({behavior:'smooth',block:'center'})}
 
-/* ---------- days list ---------- */
-function renderDays(){
-  let html='',last='';
-  DAYS.forEach((d,i)=>{const b=BLOCKS.find(x=>x.id===d.b);
-    if(b.id!==last){last=b.id;html+='<div class="bh">'+esc(b.name)+' <span>'+esc(b.dates)+' · '+b.n+' '+(b.n>4?'ночей':'ночи')+'</span></div>'}
-    html+='<button type="button" class="day" id="day-'+i+'" aria-pressed="false" data-i="'+i+'"><span class="dt">'+d.d+'<small>янв, '+d.w+'</small></span><span><span class="dh">'+esc(d.t)+'</span><span class="dx"><span class="tag k-'+d.k+'">'+KIND[d.k]+'</span>'+esc(d.x)+'</span></span></button>'});
-  $('#days').innerHTML=html;
-}
-
 /* ---------- link parsing ---------- */
 const pretty=s=>decodeURIComponent(s).replace(/[-_+]+/g,' ').replace(/\s+/g,' ').trim().replace(/(^|\s)\S/g,c=>c.toUpperCase());
 function parseLink(raw){
@@ -560,7 +677,7 @@ function parseLink(raw){
   else{const segs=url.pathname.split('/').filter(Boolean);const s=segs.reverse().find(x=>/[a-z]{3}/i.test(x)&&!/^\d+$/.test(x));if(s)r.name=pretty(s.replace(/\.[a-z]+$/i,''))}
   if(!/^\d{4}-\d\d-\d\d$/.test(r.ci))r.ci='';if(!/^\d{4}-\d\d-\d\d$/.test(r.co))r.co='';
   return r}
-const blockFor=ci=>{const b=BLOCKS.find(b=>ci>=b.from&&ci<b.to);return b?b.id:''};
+const blockFor=ci=>{const b=blocks().find(b=>ci>=b.from&&ci<b.to);return b?b.id:''};
 let autoName='';
 function onLink(){
   const v=$('#u').value,r=parseLink(v),box=$('#parsed');
@@ -572,15 +689,15 @@ function onLink(){
   const n=r.ci&&r.co?nightsOf({ci:r.ci,co:r.co}):0;
   box.hidden=false;
   const note=r.short?'короткая ссылка Booking не передаёт название и даты — впишите их сами или скопируйте полный адрес страницы из браузера':r.site==='Booking'&&r.name?'название взято из адреса страницы и может быть старым — сверьте с Booking':'';
-  box.textContent=[r.site,r.name||(r.short?'':'название впишите сами'),r.ci&&r.co?dfmt(r.ci)+'–'+dfmt(r.co)+', '+n+' '+(n>4?'ночей':n>1?'ночи':'ночь'):'дат в ссылке нет — выберите базу или впишите даты',bid?'база: '+BLOCKS.find(b=>b.id===bid).name+' '+BLOCKS.find(b=>b.id===bid).dates:''].filter(Boolean).join(' · ')+(note?'. Внимание: '+note+'.':'');
+  box.textContent=[r.site,r.name||(r.short?'':'название впишите сами'),r.ci&&r.co?dfmt(r.ci)+'–'+dfmt(r.co)+', '+n+' '+(n>4?'ночей':n>1?'ночи':'ночь'):'дат в ссылке нет — выберите базу или впишите даты',bid?'база: '+blocks().find(b=>b.id===bid).name+' '+blocks().find(b=>b.id===bid).dates:''].filter(Boolean).join(' · ')+(note?'. Внимание: '+note+'.':'');
 }
 $('#ci').addEventListener('change',()=>{const b=blockFor($('#ci').value);if(b)$('#bl').value=b});
 
 /* ---------- place search: OpenStreetMap geocoders (Photon, then Nominatim) ---------- */
-const BBOX={ct1:[18.30,-34.15,18.70,-33.80],ct2:[18.30,-34.15,18.70,-33.80],st:[18.70,-34.10,19.10,-33.75],pl:[23.20,-34.20,23.65,-33.90]};
+function boxFor(id){const b=blocks().find(x=>x.id===id);return b&&typeof b.lat==='number'?[b.lng-.35,b.lat-.25,b.lng+.35,b.lat+.25]:[17.6,-35.0,24.2,-32.6]}
 const LODG=new Set(['hotel','guest_house','apartment','apartments','hostel','motel','chalet','resort','bed_and_breakfast']);
-async function geoSearch(q,block){
-  const b=BBOX[block]||BBOX.ct1;let out=[];
+async function geoSearch(q,box){
+  const b=Array.isArray(box)?box:boxFor(box);let out=[];
   try{const r=await fetch('https://photon.komoot.io/api/?limit=8&q='+encodeURIComponent(q)+'&bbox='+b.join(','));
     if(r.ok){const j=await r.json();out=(j.features||[]).filter(f=>f&&f.geometry&&f.properties).map(f=>{const o=f.properties,st=o.street?(o.street+(o.housenumber?' '+o.housenumber:'')):'';
       return{name:String(o.name||st||q),addr:[o.name?st:'',o.district||o.city||''].filter(Boolean).join(', '),lodg:o.osm_key==='tourism'&&LODG.has(o.osm_value),lng:+f.geometry.coordinates[0],lat:+f.geometry.coordinates[1]}})}}catch(e){}
@@ -608,7 +725,7 @@ async function autoGeo(name,block){const c=(await geoSearch(name,block)).find(c=
 
 /* ---------- form ---------- */
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-function fillForm(h){$('#u').value=h.url||'';$('#nm').value=h.name||'';$('#bl').value=h.block||'ct1';$('#ci').value=h.ci||'';$('#co').value=h.co||'';$('#pr').value=h.price||'';$('#cu').value=h.cur||'ZAR';$('#pk').value=h.kind||'total';$('#bf').checked=!!h.bf;$('#fc').checked=!!h.fc;$('#nt').value=h.note||'';$('#parsed').hidden=true;autoName='';S.pending=null;$('#geoQ').value='';$('#geoRes').hidden=true;const gs=$('#geoState');gs.className='hint'+(typeof h.lat==='number'?' ok':'');gs.textContent=typeof h.lat==='number'?'Место на карте уже указано. Чтобы поменять, найдите заново.':'Если поле пустое, ищем по названию. Можно вписать адрес, например «9 Barrack Street». Без поиска при сохранении попробуем найти сами.'}
+function fillForm(h){$('#u').value=h.url||'';$('#nm').value=h.name||'';$('#bl').value=h.block||(blocks()[0]||{}).id||'';$('#ci').value=h.ci||'';$('#co').value=h.co||'';$('#pr').value=h.price||'';$('#cu').value=h.cur||'ZAR';$('#pk').value=h.kind||'total';$('#bf').checked=!!h.bf;$('#fc').checked=!!h.fc;$('#nt').value=h.note||'';$('#parsed').hidden=true;autoName='';S.pending=null;$('#geoQ').value='';$('#geoRes').hidden=true;const gs=$('#geoState');gs.className='hint'+(typeof h.lat==='number'?' ok':'');gs.textContent=typeof h.lat==='number'?'Место на карте уже указано. Чтобы поменять, найдите заново.':'Если поле пустое, ищем по названию. Можно вписать адрес, например «9 Barrack Street». Без поиска при сохранении попробуем найти сами.'}
 function resetForm(){S.edit=null;fillForm({});$('#ftitle').textContent='Добавить вариант';$('#sv').textContent='Добавить на карту';$('#cx').hidden=true}
 $('#f').addEventListener('submit',async e=>{
   e.preventDefault();
@@ -627,13 +744,12 @@ $('#f').addEventListener('submit',async e=>{
 });
 $('#cx').addEventListener('click',()=>{resetForm();msg('')});
 $('#u').addEventListener('input',onLink);
-$('#bl').innerHTML=BLOCKS.map(b=>'<option value="'+b.id+'">'+esc(b.name+', '+b.dates)+'</option>').join('');
 
 /* ---------- hotels render ---------- */
 function renderHotels(){
-  const by={};BLOCKS.forEach(b=>by[b.id]=[]);
-  S.list.forEach(h=>(by[h.block]||by.ct1).push(h));
-  $('#blocks').innerHTML=BLOCKS.map(b=>{
+  const BL=blocks(),by={};BL.forEach(b=>by[b.id]=[]);const lost=[];
+  S.list.forEach(h=>by[h.block]?by[h.block].push(h):lost.push(h));if(BL.length)by[BL[0].id].push(...lost);
+  $('#blocks').innerHTML=BL.map(b=>{
     const rows=by[b.id].map(h=>({h,c:calc(h)})).sort((a,z)=>(z.h.chosen-a.h.chosen)||((a.c.ok?a.c.usd:1e12)-(z.c.ok?z.c.usd:1e12)));
     const items=rows.map(({h,c})=>{
       const link=/^https:\/\//.test(h.url||'')?'<a class="hn" href="'+esc(h.url)+'" target="_blank" rel="noopener">'+esc(h.name)+'</a>':'<span class="hn">'+esc(h.name)+'</span>';
@@ -641,25 +757,25 @@ function renderHotels(){
       const dates=h.ci&&h.co?dfmt(h.ci)+'–'+dfmt(h.co):b.dates;
       const price=c.ok?'<b>'+money(c.night,h.cur)+'</b><span>за ночь</span><b>'+money(c.tot,h.cur)+'</b><span>за '+c.n+' '+(c.n>4?'ночей':c.n>1?'ночи':'ночь')+(h.cur!=='USD'?' · ≈ '+money(c.usd,'USD'):'')+'</span><span>≈ '+money(c.usd*S.rates.RUB,'RUB')+'</span>':'<span>цена не указана</span>';
       return '<li class="ht'+(h.chosen?' on':'')+'" id="h-'+esc(h.id)+'"><button type="button" class="pick" data-a="pick" data-id="'+esc(h.id)+'" aria-pressed="'+!!h.chosen+'" aria-label="Выбрать для этой базы"></button>'+
-        '<div>'+link+'<div class="meta">'+esc([site,dates].filter(Boolean).join(' · '))+'</div><div>'+(h.bf?'<span class="badge ok">завтрак</span>':'<span class="badge">без завтрака</span>')+(h.fc?'<span class="badge ok">бесплатная отмена</span>':'')+(h.chosen?'<span class="badge ok">выбран</span>':'')+(typeof h.lat==='number'?'':'<span class="badge warn">место не указано</span>')+'</div>'+(h.note?'<div class="meta">'+esc(h.note)+'</div>':'')+'</div>'+
+        '<div>'+link+'<div class="meta">'+esc([site,dates].filter(Boolean).join(' · '))+'</div><div>'+(h.bf?'<span class="badge ok">завтрак</span>':'<span class="badge">без завтрака</span>')+(h.fc?'<span class="badge ok">бесплатная отмена</span>':'')+(h.chosen?'<span class="badge ok">выбран</span>':'')+(typeof h.lat==='number'?'':'<span class="badge warn">место не указано</span>')+(h.block!==b.id?'<span class="badge warn">база удалена</span>':h.ci&&h.co&&(h.ci<b.from||h.co>b.to)?'<span class="badge warn">даты не совпадают с базой '+esc(b.dates)+'</span>':'')+'</div>'+(h.note?'<div class="meta">'+esc(h.note)+'</div>':'')+'</div>'+
         '<div class="hp">'+price+'</div>'+
         '<div class="ha">'+(typeof h.lat==='number'?'<button type="button" data-a="map" data-id="'+esc(h.id)+'">На карте</button>':'')+'<button type="button" data-a="place" data-id="'+esc(h.id)+'">Указать место</button><button type="button" data-a="edit" data-id="'+esc(h.id)+'">Изменить</button><button type="button" data-a="del" data-id="'+esc(h.id)+'">Удалить</button></div></li>'}).join('');
     const ch=rows.find(r=>r.h.chosen);
     const head=ch&&ch.c.ok?'выбрано · '+money(ch.c.usd,'USD'):rows.length?'вариантов: '+rows.length:'';
-    return '<article class="blk" id="blk-'+b.id+'" style="--c:'+b.c+'"><header><div><h3>'+esc(b.name)+', '+esc(b.dates)+'</h3><div class="sub">'+b.n+' '+(b.n>4?'ночей':'ночи')+' · '+esc(b.area)+'</div></div><div class="sub">'+esc(head)+'</div></header>'+
+    return '<article class="blk" id="blk-'+b.id+'" style="--c:'+b.c+'"><header><div><h3>'+esc(b.name)+', '+esc(b.dates)+'</h3><div class="sub">'+plural(b.n,'ночь','ночи','ночей')+(b.area?' · '+esc(b.area):'')+'</div></div><div class="sub">'+esc(head)+'</div></header>'+
       (items?'<ul>'+items+'</ul>':'<p class="empty">'+(S.token?'Пока пусто. Вставьте ссылку в форму выше.':'Пока нет вариантов.')+'</p>')+'</article>'}).join('');
-  renderSummary(by);renderHotelMarkers();
+  renderSummary(by);renderHotelMarkers();renderBook();
 }
 function renderSummary(by){
   let chosenUSD=0,nChosen=0,mixUSD=0,nMix=0;const empty=[];
-  BLOCKS.forEach(b=>{const rs=by[b.id].map(h=>({h,c:calc(h)})).filter(r=>r.c.ok);const ch=rs.find(r=>r.h.chosen);
+  const BL=blocks();BL.forEach(b=>{const rs=by[b.id].map(h=>({h,c:calc(h)})).filter(r=>r.c.ok);const ch=rs.find(r=>r.h.chosen);
     if(ch){chosenUSD+=ch.c.usd;nChosen++;mixUSD+=ch.c.usd;nMix++}
     else if(rs.length){mixUSD+=Math.min(...rs.map(r=>r.c.usd));nMix++}
     else if(!by[b.id].length)empty.push(b.name+' '+b.dates)});
   const parts=[];
-  if(nChosen)parts.push('Выбрано '+nChosen+' из 4 баз: <b>'+money(chosenUSD,'USD')+'</b> · '+money(chosenUSD*S.rates.RUB,'RUB')+'.');
-  if(nMix>nChosen)parts.push('С самыми дешёвыми вариантами там, где ещё не выбрано: '+money(mixUSD,'USD')+' за '+nMix+' из 4 баз.');
-  if(!S.list.length)parts.push(S.token?'Добавьте варианты — здесь появится итог за все 14 ночей.':'Варианты жилья ещё не добавлены.');
+  if(nChosen)parts.push('Выбрано '+nChosen+' из '+BL.length+': <b>'+money(chosenUSD,'USD')+'</b> · '+money(chosenUSD*S.rates.RUB,'RUB')+'.');
+  if(nMix>nChosen)parts.push('С самыми дешёвыми вариантами там, где ещё не выбрано: '+money(mixUSD,'USD')+' за '+nMix+' из '+BL.length+'.');
+  if(!S.list.length)parts.push(S.token?'Добавьте варианты — здесь появится итог за все ночи.':'Варианты жилья ещё не добавлены.');
   else if(empty.length)parts.push('Нет вариантов: '+esc(empty.join(', '))+'.');
   $('#sum').innerHTML=parts.join(' ');
 }
@@ -668,7 +784,7 @@ $('#blocks').addEventListener('click',async e=>{
   const a=b.dataset.a;
   if(a==='pick'){const was=!!h.chosen;await commit(list=>list.map(o=>o.block===h.block?Object.assign({},o,{chosen:o.id===id?!was:false}):o),(was?'Снят выбор: ':'Выбран отель: ')+h.name)}
   else if(a==='map')showOnMap(id);
-  else if(a==='place'){if(!map)return;S.placing=id;document.body.classList.add('placing');$('#map').scrollIntoView({behavior:'smooth',block:'center'});msg('Кликните по карте там, где стоит «'+h.name+'».')}
+  else if(a==='place'){if(!map)return;S.placing={type:'hotel',id};document.body.classList.add('placing');$('#map').scrollIntoView({behavior:'smooth',block:'center'});msg('Кликните по карте там, где стоит «'+h.name+'».')}
   else if(a==='edit'){S.edit=id;fillForm(h);$('#ftitle').textContent='Правка: '+h.name;$('#sv').textContent='Сохранить';$('#cx').hidden=false;$('#f').scrollIntoView({behavior:'smooth',block:'start'})}
   else if(a==='del'){if(b.classList.contains('warn')){await delHotel(id);msg('Удалено: '+h.name)}else{b.classList.add('warn');b.textContent='Точно удалить?';setTimeout(()=>{if(b.isConnected){b.classList.remove('warn');b.textContent='Удалить'}},4000)}}
 });
@@ -678,11 +794,382 @@ function renderRates(){['ZAR','RUB','EUR'].forEach(k=>{const el=$('#r'+k);if(doc
 ['ZAR','RUB','EUR'].forEach(k=>$('#r'+k).addEventListener('change',async e=>{const v=+e.target.value;if(!(v>0))return;S.rates[k]=v;renderHotels();
   if(S.token)await commit(list=>list,'Курсы валют')}));
 
+/* ---------- trip plan: data/plan.json ----------
+   Days, nights and activities live in one JSON file next to hotels.json. Every edit is an operation
+   (add / update / delete / day / stays / trip). Operations are applied locally at once, batched for a moment,
+   then re-applied to a fresh copy of the file before it is written, so two people editing do not overwrite each other. */
+const PLAN_PATH='data/plan.json';
+const MONG=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const WD=['пн','вт','ср','чт','пт','сб','вс'];
+const MOODS={lazy:'ленивый',active:'активный',trip:'выезд',road:'дорога'};
+const CATS={tour:'Экскурсия',nature:'Природа',beach:'Пляж и бассейн',food:'Еда',wine:'Вино',event:'Событие',night:'Вечеринка',culture:'Культура',adv:'Активность',road:'Дорога',rest:'Отдых'};
+const PALC=['var(--blue)','var(--wine)','var(--teal)','var(--sand)','var(--pink)'];
+const ROUTE_KM={air:20,cape:141,east:469,gr:135,nv:32,west:546};
+const PLACES={'Кейптаун':[-33.918,18.42],'Стелленбос':[-33.936,18.861],'Франшхук':[-33.911,19.12],'Hermanus':[-34.419,19.235],'Botlierskop':[-34.031,22.139],
+ 'Mossel Bay':[-34.183,22.146],'Wilderness':[-33.994,22.578],'Knysna':[-34.036,23.048],'Плеттенберг-Бей':[-34.053,23.372],"Nature's Valley":[-33.979,23.56],'Sanbona':[-33.72,20.63],'Paternoster':[-32.809,17.891]};
+const REGION=[17.6,-35.0,24.2,-32.6];
+const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return n+' '+(m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c)};
+const DT=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?Date.UTC(+m[1],+m[2]-1,+m[3]):NaN};
+const iso=t=>new Date(t).toISOString().slice(0,10);
+const addD=(s,n)=>iso(DT(s)+n*864e5);
+const wdOf=s=>(new Date(DT(s)).getUTCDay()+6)%7;
+const dnum=s=>+s.slice(8,10),mon=s=>+s.slice(5,7)-1;
+const rng=(a,b)=>!a||!b?'':mon(a)===mon(b)?dnum(a)+'–'+dnum(b)+' '+MONG[mon(b)]:dnum(a)+' '+MON[mon(a)]+' – '+dnum(b)+' '+MON[mon(b)];
+const nightsBetween=(a,b)=>Math.max(0,Math.round((DT(b)-DT(a))/864e5));
+const clone=o=>o===undefined?undefined:JSON.parse(JSON.stringify(o));
+function wdText(a){const s=[...new Set(a)].filter(x=>x>=0&&x<7).sort();const out=[];let i=0;
+  while(i<s.length){let j=i;while(j+1<s.length&&s[j+1]===s[j]+1)j++;out.push(j-i>=2?WD[s[i]]+'–'+WD[s[j]]:s.slice(i,j+1).map(x=>WD[x]).join(', '));i=j+1}
+  return out.join(', ')}
+const linkify=s=>esc(s).replace(/https:\/\/[^\s<]+/g,u=>{const t=u.replace(/^https:\/\/(www\.)?/,'').replace(/&amp;/g,'&');return'<a href="'+u+'" target="_blank" rel="noopener">'+esc(t.length>34?t.slice(0,33)+'…':t)+'</a>'});
+const host=u=>{try{const h=new URL(u).hostname.replace(/^www\./,'').split('.');return h.slice(h.length>2&&/^(co|com|org|gov|ac|net)$/.test(h[h.length-2])?-3:-2).join('.')}catch(e){return'ссылка'}};
+
+Object.assign(S,{plan:{trip:{},stays:[],days:{},items:[]},psha:null,planLoaded:false,open:new Set(),pf:'all',pq:'',dlg:null,needRender:false});
+function normPlan(p){p=p&&typeof p==='object'?p:{};
+  p.trip=p.trip&&typeof p.trip==='object'?p.trip:{};p.stays=Array.isArray(p.stays)?p.stays.filter(s=>s&&typeof s.id==='string'):[];
+  p.days=p.days&&typeof p.days==='object'&&!Array.isArray(p.days)?p.days:{};
+  p.items=Array.isArray(p.items)?p.items.filter(i=>i&&typeof i.id==='string'&&typeof i.t==='string'):[];return p}
+
+function blocks(){
+  const st=(S.plan.stays||[]).filter(s=>DT(s.from)<DT(s.to)).slice().sort((a,b)=>a.from<b.from?-1:a.from>b.from?1:0),names=[];
+  return st.map(s=>{const nm=s.name||'Без названия';if(!names.includes(nm))names.push(nm);
+    return{id:s.id,name:nm,from:s.from,to:s.to,n:nightsBetween(s.from,s.to),dates:rng(s.from,s.to),c:PALC[names.indexOf(nm)%PALC.length],area:s.area||'',lat:s.lat,lng:s.lng}})}
+const stayOf=d=>blocks().find(b=>d>=b.from&&d<b.to)||null;
+function tripDays(){const t=S.plan.trip||{};if(!(DT(t.to)>=DT(t.from)))return[];
+  const last=t.dep&&t.dep<'06:00'&&t.to>t.from?addD(t.to,-1):t.to,out=[];
+  for(let s=t.from;s<=last&&out.length<62;s=addD(s,1))out.push(s);return out}
+const dayItems=d=>S.plan.items.filter(i=>(i.d||'')===d).sort((a,b)=>(a.o||0)-(b.o||0));
+function priceText(p){if(!p||!(+p.a>0))return'';return(p.from?'от ':'')+money(+p.a,p.c||'ZAR')+(p.per==='g'?' за группу':' с человека')}
+function itemUSD(it){const p=it.pr;if(!p||!(+p.a>0))return 0;return toUSD(+p.a*(p.per==='g'?1:(+S.plan.trip.n||2)),p.c||'ZAR')}
+function sunTimes(d,lat,lng){
+  const t=DT(d);if(isNaN(t))return null;const n=Math.round((t-Date.UTC(new Date(t).getUTCFullYear(),0,1))/864e5)+1,g=2*Math.PI/365*(n-1);
+  const eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+  const de=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+  const la=lat*Math.PI/180,c=Math.cos(90.833*Math.PI/180)/(Math.cos(la)*Math.cos(de))-Math.tan(la)*Math.tan(de);if(c<-1||c>1)return null;
+  const ha=Math.acos(c)*180/Math.PI,f=m=>{m=Math.round(m+120);m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+  return[f(720-4*(lng+ha)-eq),f(720-4*(lng-ha)-eq)]}
+function itemWarn(it,days){const w=[],d=it.d;if(!d)return w;
+  if(days&&!days.includes(d))w.push('вне дат поездки');
+  if(Array.isArray(it.dw)&&it.dw.length&&it.dw.length<7&&!it.dw.includes(wdOf(d)))w.push('в этот день недели не работает, только '+wdText(it.dw));
+  if(Array.isArray(it.on)&&it.on[0]){const a=it.on[0],b=it.on[1]||a;if(d<a||d>b)w.push('проходит только '+(a===b?dfmt(a):rng(a,b)))}
+  return w}
+function dayWarn(d,i,days){const w=[],k=x=>(S.plan.days[x]||{}).k,heavy=x=>['active','trip','road'].includes(k(x));
+  if(i>=2&&heavy(d)&&heavy(days[i-1])&&heavy(days[i-2]))w.push('третий насыщенный день подряд — может, сделать его ленивым?');
+  if(i>=1&&dayItems(days[i-1]).some(x=>x.c==='night'&&!x.opt)){const e=dayItems(d).find(x=>!x.opt&&x.tm&&x.tm>='04:00'&&x.tm<'10:00');if(e)w.push('после клубной ночи ранний подъём: «'+e.t+'» в '+e.tm)}
+  const tms=dayItems(d).filter(x=>x.tm).map(x=>x.tm);if(tms.some((t,j)=>j&&t<tms[j-1]&&!(tms[j-1]>='20:00'&&t<'05:00')))w.push('порядок и время расходятся');
+  if(!stayOf(d))w.push('на эту ночь нет жилья — проверьте «Даты и ночёвки»');
+  return w}
+
+/* ---------- operations, saving, undo ---------- */
+function applyOp(p,op){
+  if(op.op==='add'){if(!p.items.some(i=>i.id===op.item.id))p.items.push(clone(op.item))}
+  else if(op.op==='del')p.items=p.items.filter(i=>i.id!==op.id);
+  else if(op.op==='upd'){const it=p.items.find(i=>i.id===op.id);if(it)for(const k in op.set){if(op.set[k]===null||op.set[k]===undefined)delete it[k];else it[k]=clone(op.set[k])}}
+  else if(op.op==='day'){const d=p.days[op.date]=Object.assign({},p.days[op.date]);for(const k in op.set){if(op.set[k]===null||op.set[k]==='')delete d[k];else d[k]=op.set[k]}if(!Object.keys(d).length)delete p.days[op.date]}
+  else if(op.op==='trip'){for(const k in op.set){if(op.set[k]===null||op.set[k]==='')delete p.trip[k];else p.trip[k]=op.set[k]}}
+  else if(op.op==='stays')p.stays=clone(op.stays);
+  return p}
+const PQ={ops:[],labels:[],timer:null},UNDO=[];
+function ps(t,bad){const e=$('#pstate');if(e){e.textContent=t;e.classList.toggle('bad',!!bad)}}
+function act(ops,label,inv){
+  if(!S.token){ps('Чтобы менять план, войдите по паролю.',true);return}
+  ops.forEach(o=>applyOp(S.plan,o));
+  if(inv){UNDO.push({label,ops:inv});if(UNDO.length>60)UNDO.shift()}
+  PQ.ops.push(...ops);PQ.labels.push(label);renderPlanAll();
+  clearTimeout(PQ.timer);ps('Сохраню через пару секунд…');PQ.timer=setTimeout(flushPlan,1500)}
+function flushPlan(){clearTimeout(PQ.timer);return serial(async()=>{
+  if(!PQ.ops.length)return true;
+  const ops=PQ.ops.splice(0),labels=PQ.labels.splice(0);
+  const text=labels.length===1?labels[0]:labels[labels.length-1]+' и ещё '+plural(labels.length-1,'изменение','изменения','изменений');
+  ps('Сохраняю…');let res={ok:false};
+  for(let a=0;a<3;a++){
+    const cur=await readJSON(PLAN_PATH);
+    if(!cur||cur.sha===undefined){res={ok:false,why:'net'};break}
+    const data=normPlan(clone(cur.data)||{});ops.forEach(o=>applyOp(data,o));data.v=1;data.updated=new Date().toISOString();
+    res=await putFile(PLAN_PATH,JSON.stringify(data,null,1),'План: '+text,cur.sha,false,true);
+    if(res.ok){S.psha=res.sha;const fresh=normPlan(clone(data));PQ.ops.forEach(o=>applyOp(fresh,o));S.plan=fresh;renderPlanAll();
+      ps(PQ.ops.length?'Сохраню через пару секунд…':'Сохранено. У остальных обновится при следующем открытии.');return true}
+    if(res.status!==409&&res.status!==422)break}
+  PQ.ops.unshift(...ops);PQ.labels.unshift(...labels);
+  ps(failText(res)+' Изменения пока только здесь.',true);$('#pretry').hidden=false;return false})}
+function undo(){const u=UNDO.pop();if(!u||!S.token)return;u.ops.forEach(o=>applyOp(S.plan,o));PQ.ops.push(...u.ops);PQ.labels.push('отмена: '+u.label);
+  renderPlanAll();clearTimeout(PQ.timer);ps('Отменено: '+u.label+'. Сохраню через пару секунд…');PQ.timer=setTimeout(flushPlan,1500)}
+const pickOld=(o,keys)=>{const r={};keys.forEach(k=>r[k]=o&&o[k]!==undefined?clone(o[k]):null);return r};
+const itemById=id=>S.plan.items.find(i=>i.id===id);
+function updItem(id,set,label){const it=itemById(id);if(it)act([{op:'upd',id,set}],label,[{op:'upd',id,set:pickOld(it,Object.keys(set))}])}
+function addItem(item,label){act([{op:'add',item}],label,[{op:'del',id:item.id}])}
+function delItem(id){const it=itemById(id);if(it)act([{op:'del',id}],'удалено «'+it.t+'»',[{op:'add',item:clone(it)}])}
+function setDay(date,set,label){act([{op:'day',date,set}],label,[{op:'day',date,set:pickOld(S.plan.days[date],Object.keys(set))}])}
+function oAt(list,idx){const p=list[idx-1],n=list[idx];return p&&n?(p.o+n.o)/2:p?p.o+1000:n?n.o-1000:1000}
+function oForTime(list,tm){if(!tm)return oAt(list,list.length);const i=list.findIndex(x=>x.tm&&x.tm>tm);return oAt(list,i<0?list.length:i)}
+const dayName=d=>d?dnum(d)+' '+MON[mon(d)]:'копилку';
+function moveItem(id,d,beforeId){
+  const it=itemById(id);if(!it)return;const list=dayItems(d).filter(x=>x.id!==id);
+  let i=beforeId?list.findIndex(x=>x.id===beforeId):list.length;if(i<0)i=list.length;
+  if((it.d||'')===d){const cur=dayItems(d),ci=cur.findIndex(x=>x.id===id),nx=cur[ci+1];if((nx?nx.id:null)===(beforeId||null))return}
+  updItem(id,{d,o:oAt(list,i)},'«'+it.t+'» → '+dayName(d))}
+function moveToDay(id,d){const it=itemById(id);if(!it||(it.d||'')===d)return;updItem(id,{d,o:oForTime(dayItems(d).filter(x=>x.id!==id),it.tm)},'«'+it.t+'» → '+dayName(d))}
+
+/* ---------- rendering ---------- */
+function isTyping(){const a=document.activeElement;return!!(a&&a.closest&&a.closest('#plan,#tripEd')&&(a.matches('textarea,select')||(a.matches('input')&&!/^(checkbox|radio|button)$/.test(a.type))))}
+function renderPlanAll(){
+  if(isTyping()){S.needRender=true;return}S.needRender=false;
+  renderHeader();renderSide();renderPlan();renderPool();renderBook();refreshBlocksUI();refreshOverlay();refreshBaseMarkers();
+  const u=$('#undo');if(u){u.disabled=!UNDO.length;u.title=UNDO.length?'Отменить: '+UNDO[UNDO.length-1].label:''}}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(S.needRender&&!isTyping())renderPlanAll()},0));
+function renderHeader(){
+  const t=S.plan.trip||{},days=tripDays(),bl=blocks();if(!days.length)return;
+  $('#h1').textContent=(t.title||'Поездка')+', '+rng(t.from,t.to);document.title=(t.title||'Поездка')+': план и жильё';
+  const nights=nightsBetween(t.from,t.to),places=new Set(bl.map(b=>b.name)).size,cnt={};days.forEach(d=>{const k=(S.plan.days[d]||{}).k||'lazy';cnt[k]=(cnt[k]||0)+1});
+  const km=new Set(),sch=S.plan.items.filter(i=>i.d&&days.includes(i.d));sch.forEach(i=>{if(i.r&&i.r!=='air')km.add(i.r)});
+  const kmSum=[...km].reduce((s,r)=>s+(ROUTE_KM[r]||0),0);
+  $('#facts').innerHTML='<span><b>'+plural(nights,'ночь','ночи','ночей')+'</b>, '+plural(places,'место','места','мест')+' ночёвки</span><span>прилёт '+dfmt(t.from)+(t.arr?' в '+esc(t.arr):'')+' · вылет '+dfmt(t.to)+(t.dep?' в '+esc(t.dep):'')+'</span>'+
+    (kmSum?'<span>≈'+NF.format(kmSum)+'&nbsp;км за рулём</span>':'')+'<span>'+moodCount(cnt)+'</span>'}
+function moodCount(cnt){return['lazy','active','trip','road'].filter(k=>cnt[k]).map(k=>({lazy:'ленивых',active:'активных',trip:'выездов',road:'в дороге'})[k]+' '+cnt[k]).join(', ')}
+function renderSide(){
+  const days=tripDays();let html='',last=null;
+  if(!S.planLoaded){$('#days').innerHTML='<p class="empty" style="padding:16px">Загружаю план…</p>';return}
+  days.forEach(d=>{const st=stayOf(d),key=st?st.id:'-';
+    if(key!==last){last=key;html+='<div class="bh">'+(st?esc(st.name)+' <span>'+esc(st.dates)+' · '+plural(st.n,'ночь','ночи','ночей')+'</span>':'Без ночёвки <span>добавьте жильё</span>')+'</div>'}
+    const di=S.plan.days[d]||{},k=MOODS[di.k]?di.k:'lazy',its=dayItems(d).filter(i=>!i.opt),names=its.map(i=>i.t);
+    html+='<button type="button" class="day" id="day-'+d+'" data-d="'+d+'" aria-pressed="'+(S.sel===d)+'"><span class="dt">'+dnum(d)+'<small>'+MON[mon(d)]+', '+WD[wdOf(d)]+'</small></span><span><span class="dh">'+esc(di.t||'Свободный день')+'</span><span class="dx"><span class="tag k-'+k+'">'+MOODS[k]+'</span>'+esc(names.slice(0,4).join(' · '))+(names.length>4?' · ещё '+(names.length-4):'')+'</span></span></button>'});
+  $('#days').innerHTML=html||'<p class="empty" style="padding:16px">Задайте даты поездки.</p>'}
+const catTag=c=>'<span class="cat c-'+(CATS[c]?c:'rest')+'">'+(CATS[c]||'Другое')+'</span>';
+function itemHTML(it,days,pool){
+  const own=!!S.token,w=itemWarn(it,days),bk=+it.bk||0,place=it.pn?esc(it.pn):'';
+  const meta=[typeof it.lat==='number'?'<button type="button" class="onmap" data-a="pin" data-id="'+esc(it.id)+'">'+(place||'на карте')+'</button>':place,it.url?'<a href="'+esc(it.url)+'" target="_blank" rel="noopener">'+esc(host(it.url))+'</a>':'',it.pr?esc(priceText(it.pr)):'',it.dur?Math.round(it.dur/60*10)/10+' ч':'',it.src?'идея: '+esc(it.src):''].filter(Boolean).join(' · ');
+  const when=pool?[Array.isArray(it.on)&&it.on[0]?(it.on[0]===(it.on[1]||it.on[0])?dfmt(it.on[0]):rng(it.on[0],it.on[1])):'',Array.isArray(it.dw)&&it.dw.length&&it.dw.length<7?wdText(it.dw):''].filter(Boolean).join(', '):'';
+  const opts=own?'<select class="mv" data-id="'+esc(it.id)+'" aria-label="Перенести в другой день"><option value="#">Перенести…</option>'+(pool?'':'<option value="">в копилку</option>')+tripDays().map(d=>d===it.d?'':'<option value="'+d+'">'+dnum(d)+' '+MON[mon(d)]+', '+WD[wdOf(d)]+' — '+esc((S.plan.days[d]||{}).t||'')+'</option>').join('')+'</select>':'';
+  return'<li class="pit'+(it.opt?' opt':'')+'" data-id="'+esc(it.id)+'">'+(own?'<button type="button" class="grip" data-id="'+esc(it.id)+'" aria-label="Перетащить «'+esc(it.t)+'». Стрелки двигают по дню и между днями">⋮⋮</button>':'')+
+    '<span class="ptm">'+(pool?'':esc(it.tm||''))+'</span><div class="pbody"><div class="pt"><b>'+esc(it.t)+'</b> '+catTag(it.c)+(it.opt?'<span class="badge">по желанию</span>':'')+
+    (bk===1?'<span class="badge warn">нужна бронь</span>':bk===2?'<span class="badge ok">забронировано</span>':'')+(when?'<span class="badge">'+esc(when)+'</span>':'')+'</div>'+
+    (it.x?'<p class="px'+(S.open.has(it.id)?' open':'')+'" data-x="'+esc(it.id)+'">'+linkify(it.x)+'</p>':'')+(meta?'<div class="pm">'+meta+'</div>':'')+
+    (w.length?'<p class="iw">'+esc(w.join('; '))+'</p>':'')+
+    (own?'<div class="pa"><button type="button" data-a="edit" data-id="'+esc(it.id)+'">Изменить</button>'+opts+'<button type="button" data-a="idel" data-id="'+esc(it.id)+'">Удалить</button></div>':'')+'</div></li>'}
+function renderPlan(){
+  const el=$('#pdays');if(!el)return;if(!S.planLoaded){el.innerHTML='<p class="empty">Загружаю план…</p>';return}
+  const days=tripDays(),own=!!S.token;let tot=0;const cnt={};
+  let html=days.map((d,i)=>{
+    const di=S.plan.days[d]||{},k=MOODS[di.k]?di.k:'lazy',st=stayOf(d),its=dayItems(d),loc=st&&typeof st.lat==='number'?[st.lat,st.lng]:[-33.92,18.42],sun=sunTimes(d,loc[0],loc[1]);
+    cnt[k]=(cnt[k]||0)+1;const usd=its.filter(x=>!x.opt).reduce((s,x)=>s+itemUSD(x),0);tot+=usd;const w=dayWarn(d,i,days);
+    const meta=[st?'ночь: '+esc(st.name):'',sun?'восход '+sun[0]+' · закат '+sun[1]:'',usd?'≈ '+money(usd,'USD')+' на двоих':''].filter(Boolean).join(' · ');
+    return'<article class="pday" id="pd-'+d+'" data-d="'+d+'" style="--m:var(--'+({lazy:'blue',active:'pink',trip:'teal',road:'mute'})[k]+')"><header>'+
+      '<div class="pdate"><b>'+dnum(d)+'</b><span>'+MON[mon(d)]+', '+WD[wdOf(d)]+'</span></div><div class="ptitle">'+
+      (own?'<input class="din" data-d="'+d+'" data-f="t" value="'+esc(di.t||'')+'" placeholder="Название дня" aria-label="Название дня '+dfmt(d)+'">':'<h3>'+esc(di.t||'Свободный день')+'</h3>')+
+      '<div class="pmeta">'+(own?'<select class="din" data-d="'+d+'" data-f="k" aria-label="Тип дня">'+Object.keys(MOODS).map(m=>'<option value="'+m+'"'+(m===k?' selected':'')+'>'+MOODS[m]+'</option>').join('')+'</select>':'<span class="tag k-'+k+'">'+MOODS[k]+'</span>')+'<span>'+meta+'</span></div></div>'+
+      '<button type="button" class="linkbtn" data-a="day" data-d="'+d+'">На карте</button></header>'+
+      (own?'<textarea class="din pnote" data-d="'+d+'" data-f="x" rows="1" placeholder="Заметка к дню" aria-label="Заметка к дню">'+esc(di.x||'')+'</textarea>':di.x?'<p class="pnote">'+linkify(di.x)+'</p>':'')+
+      (w.length?'<p class="pwarn">'+esc(w.join('; '))+'</p>':'')+
+      '<ul class="plist dz" data-d="'+d+'">'+its.map(it=>itemHTML(it,days,false)).join('')+'</ul>'+
+      (own?'<button type="button" class="padd" data-a="new" data-d="'+d+'">+ Добавить в этот день</button>':its.length?'':'<p class="empty">Ничего не запланировано.</p>')+'</article>'}).join('');
+  const out=S.plan.items.filter(i=>i.d&&!days.includes(i.d));
+  if(out.length)html+='<article class="pday" data-d="out"><header><div class="ptitle"><h3>Вне дат поездки</h3><div class="pmeta">Даты поездки поменялись — перенесите эти события в нужные дни.</div></div></header><ul class="plist">'+out.map(it=>itemHTML(it,days,false)).join('')+'</ul></article>';
+  el.innerHTML=html;
+  const t=S.plan.trip||{};$('#psum').innerHTML=days.length?plural(days.length,'день','дня','дней')+': '+moodCount(cnt)+'.'+(tot?' Активности по плану ≈ <b>'+money(tot,'USD')+'</b> на двоих ('+money(tot*S.rates.RUB,'RUB')+'), без жилья и машины.':''):'';
+  $('#pTrip').hidden=!own;$('#pAdd').hidden=!own}
+function renderPool(){
+  const el=$('#plist');if(!el)return;const all=S.plan.items.filter(i=>!i.d).sort((a,b)=>(a.o||0)-(b.o||0));
+  const cats=[...new Set(all.map(i=>CATS[i.c]?i.c:'rest'))];if(S.pf!=='all'&&!cats.includes(S.pf))S.pf='all';
+  $('#pfil').innerHTML=['all',...Object.keys(CATS).filter(c=>cats.includes(c))].map(c=>'<button type="button" class="chip" data-f="'+c+'" aria-pressed="'+(S.pf===c)+'">'+(c==='all'?'Все':CATS[c])+'</button>').join('');
+  const q=S.pq.trim().toLowerCase(),vis=all.filter(i=>(S.pf==='all'||(CATS[i.c]?i.c:'rest')===S.pf)&&(!q||(i.t+' '+(i.x||'')+' '+(i.pn||'')).toLowerCase().includes(q)));
+  $('#poolN').textContent=all.length?String(all.length):'';
+  el.innerHTML=vis.map(it=>itemHTML(it,null,true)).join('')||'<li class="empty">'+(all.length?'Ничего не нашлось.':'Пусто. Сюда можно отложить то, что пока не влезло в дни.')+'</li>'}
+function renderBook(){
+  const el=$('#blist');if(!el)return;const days=tripDays(),own=!!S.token;
+  const its=S.plan.items.filter(i=>i.d&&days.includes(i.d)&&+i.bk>0).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:(a.o||0)-(b.o||0));
+  const by={};blocks().forEach(b=>by[b.id]=[]);S.list.forEach(h=>{if(by[h.block])by[h.block].push(h)});
+  const stays=blocks().filter(b=>!by[b.id].some(h=>h.chosen));
+  const need=its.filter(i=>+i.bk===1).length+stays.length,done=its.filter(i=>+i.bk===2).length;
+  $('#bsum').textContent=need?'осталось '+need+(done?', готово '+done:''):done?'всё забронировано':'';
+  el.innerHTML=stays.map(b=>'<li class="bk"><span class="bx" aria-hidden="true"></span><span class="bd">'+dfmt(b.from)+'</span><span><b>Жильё: '+esc(b.name)+', '+esc(b.dates)+'</b> <a href="#blk-'+esc(b.id)+'">выбрать вариант</a></span></li>').join('')+
+    its.map(i=>'<li class="bk'+(+i.bk===2?' done':'')+'">'+(own?'<input type="checkbox" class="bchk" data-id="'+esc(i.id)+'"'+(+i.bk===2?' checked':'')+' aria-label="Забронировано: '+esc(i.t)+'">':'<span class="bx'+(+i.bk===2?' on':'')+'" aria-hidden="true"></span>')+
+      '<span class="bd">'+dfmt(i.d)+'</span><span><b>'+esc(i.t)+'</b>'+(i.pr?' · '+esc(priceText(i.pr)):'')+(i.url?' · <a href="'+esc(i.url)+'" target="_blank" rel="noopener">'+esc(host(i.url))+'</a>':'')+'</span></li>').join('')||'<li class="empty">Всё забронировано или броней не нужно.</li>'}
+function refreshBlocksUI(){
+  const sel=$('#bl'),v=sel.value,bl=blocks();sel.innerHTML=bl.map(b=>'<option value="'+esc(b.id)+'">'+esc(b.name+', '+b.dates)+'</option>').join('');if(bl.some(b=>b.id===v))sel.value=v;
+  const t=S.plan.trip||{};if(t.from){$('#ci').min=$('#co').min=t.from;$('#ci').max=$('#co').max=t.to}
+  renderHotels()}
+
+/* ---------- plan events ---------- */
+$('#plan').addEventListener('click',e=>{
+  const x=e.target.closest('.px');if(x&&!e.target.closest('a')){const id=x.dataset.x;S.open.has(id)?S.open.delete(id):S.open.add(id);x.classList.toggle('open');return}
+  const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id;
+  if(a==='day'){selectDay(b.dataset.d);$('#map').scrollIntoView({behavior:'smooth',block:'center'})}
+  else if(a==='pin')pinItem(id);
+  else if(a==='edit')openDlg(itemById(id));
+  else if(a==='new')openDlg(null,b.dataset.d||'');
+  else if(a==='idel'){if(b.classList.contains('warn'))delItem(id);else{b.classList.add('warn');b.textContent='Точно удалить?';setTimeout(()=>{if(b.isConnected){b.classList.remove('warn');b.textContent='Удалить'}},4000)}}});
+$('#plan').addEventListener('change',e=>{
+  const t=e.target;
+  if(t.matches('select.mv')){const id=t.dataset.id,v=t.value;if(v!=='#')moveToDay(id,v);return}
+  if(t.matches('.bchk')){const it=itemById(t.dataset.id);if(it)updItem(it.id,{bk:t.checked?2:1},(t.checked?'забронировано «':'снята бронь «')+it.t+'»');return}
+  if(t.matches('.din')){const d=t.dataset.d,f=t.dataset.f,v=f==='x'?t.value.trim():t.value.trim();const cur=(S.plan.days[d]||{})[f]||'';if(v!==cur)setDay(d,{[f]:v},(f==='t'?'название дня ':f==='k'?'тип дня ':'заметка к дню ')+dfmt(d))}});
+$('#plan').addEventListener('input',e=>{if(e.target.matches('textarea.din')){const t=e.target;t.style.height='auto';t.style.height=t.scrollHeight+'px'}});
+$('#plan').addEventListener('keydown',e=>{if(e.target.matches('input.din')&&e.key==='Enter'){e.preventDefault();e.target.blur()}});
+$('#pfil').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){S.pf=b.dataset.f;renderPool()}});
+$('#pq').addEventListener('input',e=>{S.pq=e.target.value;renderPool()});
+$('#pAdd').addEventListener('click',()=>openDlg(null,''));
+$('#pIcs').addEventListener('click',icsExport);
+$('#undo').addEventListener('click',undo);
+$('#pretry').addEventListener('click',()=>{$('#pretry').hidden=true;flushPlan()});
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'&&S.token&&UNDO.length&&!e.target.closest('input,textarea,select,dialog')){e.preventDefault();undo()}
+  if(e.key==='Escape'&&S.placing){const p=S.placing;S.placing=null;document.body.classList.remove('placing');msg('');ps('');if(p.type==='dlg'&&S.dlg)$('#dlg').showModal()}});
+window.addEventListener('beforeunload',e=>{if(PQ.ops.length){flushPlan();e.preventDefault();e.returnValue=''}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&PQ.ops.length)flushPlan()});
+function pinItem(id){
+  const it=itemById(id);if(!it||typeof it.lat!=='number'||!map)return;
+  if(focusMarker)focusMarker.remove();
+  focusMarker=htmlMarker('<span class="hm on fm">'+esc(it.t)+'</span>',[it.lng,it.lat]);
+  map.flyTo({center:[it.lng,it.lat],zoom:Math.min(14,capAt(it.lng,it.lat)),duration:700});
+  $('#map').scrollIntoView({behavior:'smooth',block:'center'})}
+
+/* ---------- drag and drop (mouse and touch), keyboard on the grip ---------- */
+let drag=null;
+document.addEventListener('pointerdown',e=>{const g=e.target.closest('.grip');if(!g||!S.token||e.button>0)return;const li=g.closest('.pit');if(!li)return;e.preventDefault();startDrag(li,e)});
+function startDrag(li,e){
+  const r=li.getBoundingClientRect(),ghost=li.cloneNode(true);ghost.classList.add('ghost');Object.assign(ghost.style,{width:r.width+'px',left:r.left+'px',top:r.top+'px'});
+  document.body.appendChild(ghost);li.classList.add('dragging');const line=document.createElement('li');line.className='dropline';
+  drag={id:li.dataset.id,li,ghost,line,dx:e.clientX-r.left,dy:e.clientY-r.top,x:e.clientX,y:e.clientY,zone:null,before:null};
+  document.body.classList.add('dnd');window.addEventListener('pointermove',onDrag,{passive:false});window.addEventListener('pointerup',endDrag);window.addEventListener('pointercancel',stopDrag);
+  drag.raf=requestAnimationFrame(autoScroll);onDrag(e)}
+function onDrag(e){if(!drag)return;if(e.cancelable)e.preventDefault();drag.x=e.clientX;drag.y=e.clientY;drag.ghost.style.left=(drag.x-drag.dx)+'px';drag.ghost.style.top=(drag.y-drag.dy)+'px';locate()}
+function locate(){
+  const el=document.elementFromPoint(drag.x,drag.y),zone=el&&el.closest('.dz');
+  if(!zone){drag.line.remove();drag.zone=null;return}
+  const kids=[...zone.children].filter(k=>k.classList.contains('pit')&&!k.classList.contains('dragging'));let before=null;
+  for(const k of kids){const r=k.getBoundingClientRect();if(drag.y<r.top+r.height/2){before=k;break}}
+  if(before)zone.insertBefore(drag.line,before);else zone.appendChild(drag.line);drag.zone=zone;drag.before=before?before.dataset.id:null}
+function autoScroll(){
+  if(!drag)return;const m=80,h=innerHeight;let dy=0;
+  if(drag.y<m)dy=-Math.ceil((m-drag.y)/5);else if(drag.y>h-m)dy=Math.ceil((drag.y-(h-m))/5);
+  const pl=$('#plist'),r=pl.getBoundingClientRect();let py=0;
+  if(drag.x>=r.left&&drag.x<=r.right&&pl.scrollHeight>pl.clientHeight){if(drag.y<r.top+50&&drag.y>r.top-20)py=-8;else if(drag.y>r.bottom-50&&drag.y<r.bottom+20)py=8}
+  if(py){pl.scrollTop+=py;locate()}else if(dy){scrollBy(0,dy);locate()}
+  drag.raf=requestAnimationFrame(autoScroll)}
+function stopDrag(){if(!drag)return;const d=drag;drag=null;cancelAnimationFrame(d.raf);d.ghost.remove();d.line.remove();d.li.classList.remove('dragging');document.body.classList.remove('dnd');
+  window.removeEventListener('pointermove',onDrag);window.removeEventListener('pointerup',endDrag);window.removeEventListener('pointercancel',stopDrag);return d}
+function endDrag(){const d=stopDrag();if(d&&d.zone&&d.zone.dataset.d!==undefined){moveItem(d.id,d.zone.dataset.d,d.before);refocus(d.id)}}
+function refocus(id){requestAnimationFrame(()=>{const g=document.querySelector('.grip[data-id="'+CSS.escape(id)+'"]');if(g)g.focus({preventScroll:false})})}
+document.addEventListener('keydown',e=>{
+  const g=e.target.closest&&e.target.closest('.grip');if(!g||!S.token)return;const it=itemById(g.dataset.id);if(!it)return;
+  const d=it.d||'',list=dayItems(d),i=list.findIndex(x=>x.id===it.id),days=tripDays(),di=days.indexOf(d);
+  if(e.key==='ArrowUp'&&i>0){e.preventDefault();moveItem(it.id,d,list[i-1].id);refocus(it.id)}
+  else if(e.key==='ArrowDown'&&i<list.length-1){e.preventDefault();moveItem(it.id,d,list[i+2]?list[i+2].id:null);refocus(it.id)}
+  else if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&d){const nd=days[di+(e.key==='ArrowLeft'?-1:1)];if(nd){e.preventDefault();moveToDay(it.id,nd);refocus(it.id)}}});
+
+/* ---------- item dialog ---------- */
+const dlg=$('#dlg');
+function dlgGeo(t,ok){const e=$('#eGeo');e.textContent=t;e.className='hint'+(ok?' ok':'')}
+function openDlg(it,d){
+  const isNew=!it;S.dlg={id:it?it.id:null,lat:it&&typeof it.lat==='number'?it.lat:null,lng:it&&typeof it.lng==='number'?it.lng:null,pn:it?it.pn||'':''};
+  it=it||{d:d||'',c:'tour'};
+  $('#dlgT').textContent=isNew?'Новое событие':'Правка: '+it.t;
+  $('#eD').innerHTML='<option value="">Копилка идей</option>'+tripDays().map(x=>'<option value="'+x+'">'+dnum(x)+' '+MON[mon(x)]+', '+WD[wdOf(x)]+' — '+esc((S.plan.days[x]||{}).t||'')+'</option>').join('')+(it.d&&!tripDays().includes(it.d)?'<option value="'+esc(it.d)+'">'+esc(dfmt(it.d))+' (вне поездки)</option>':'');
+  $('#eC').innerHTML=Object.keys(CATS).map(c=>'<option value="'+c+'">'+CATS[c]+'</option>').join('');
+  $('#eT').value=it.t||'';$('#eD').value=it.d||'';$('#eTm').value=it.tm||'';$('#eC').value=CATS[it.c]?it.c:'rest';$('#eBk').value=String(+it.bk||0);
+  $('#eX').value=it.x||'';$('#eU').value=it.url||'';const p=it.pr||{};$('#eP').value=p.a||'';$('#ePc').value=p.c||'ZAR';$('#ePp').value=p.per==='g'?'g':'p';$('#ePf').checked=!!p.from;
+  $('#eDur').value=it.dur||'';$('#eOpt').checked=!!it.opt;$('#eSrc').value=it.src||'';
+  document.querySelectorAll('#eWd input').forEach(c=>c.checked=Array.isArray(it.dw)&&it.dw.includes(+c.value));
+  $('#eOn1').value=it.on&&it.on[0]||'';$('#eOn2').value=it.on&&(it.on[1]||it.on[0])||'';
+  $('#eQ').value='';$('#eRes').hidden=true;$('#eMsg').textContent='';$('#eDel').hidden=isNew;$('#eDel').textContent='Удалить';$('#eDel').classList.remove('warn');
+  dlgGeo(S.dlg.lat!==null?'Место: '+(S.dlg.pn||'точка на карте')+'.':'Место не указано: событие не появится на карте.',S.dlg.lat!==null);
+  dlg.showModal();$('#eT').focus()}
+$('#eCancel').addEventListener('click',()=>{dlg.close();S.dlg=null});
+dlg.addEventListener('cancel',()=>{S.dlg=null});
+$('#eNoPlace').addEventListener('click',()=>{if(!S.dlg)return;S.dlg.lat=S.dlg.lng=null;S.dlg.pn='';dlgGeo('Место не указано: событие не появится на карте.')});
+$('#ePick').addEventListener('click',()=>{if(!map||!S.dlg)return;dlg.close();S.placing={type:'dlg'};document.body.classList.add('placing');$('#map').scrollIntoView({behavior:'smooth',block:'center'});ps('Кликните по карте, где будет событие. Esc — отменить.')});
+let eCands=[];
+$('#eFind').addEventListener('click',async()=>{
+  const q=($('#eQ').value||$('#eT').value).trim();if(!q){dlgGeo('Впишите название места или адрес.');return}
+  const d=$('#eD').value,st=d?stayOf(d):null;dlgGeo('Ищу…');$('#eFind').disabled=true;
+  eCands=await geoSearch(q,st&&typeof st.lat==='number'?[st.lng-.6,st.lat-.4,st.lng+.6,st.lat+.4]:REGION);$('#eFind').disabled=false;
+  const ul=$('#eRes');if(!eCands.length){ul.hidden=true;dlgGeo('Ничего не нашлось. Попробуйте адрес или «Указать на карте».');return}
+  dlgGeo('Выберите вариант:');ul.innerHTML=eCands.map((c,i)=>'<li><button type="button" data-g="'+i+'">'+esc(c.name)+'<small>'+esc(c.addr||'')+'</small></button></li>').join('');ul.hidden=false});
+$('#eQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#eFind').click()}});
+$('#eRes').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');const c=b&&eCands[+b.dataset.g];if(!c||!S.dlg)return;
+  S.dlg.lat=+c.lat.toFixed(5);S.dlg.lng=+c.lng.toFixed(5);S.dlg.pn=c.name;$('#eRes').hidden=true;dlgGeo('Место: '+c.name+(c.addr?', '+c.addr:'')+'.',true)});
+$('#eDel').addEventListener('click',()=>{const b=$('#eDel');if(!S.dlg||!S.dlg.id)return;if(b.classList.contains('warn')){delItem(S.dlg.id);dlg.close();S.dlg=null}else{b.classList.add('warn');b.textContent='Точно удалить?'}});
+$('#dlgf').addEventListener('submit',e=>{
+  e.preventDefault();if(!S.dlg)return;const t=$('#eT').value.trim();if(!t){$('#eMsg').textContent='Впишите название.';$('#eT').focus();return}
+  const a=+$('#eP').value,dw=[...document.querySelectorAll('#eWd input:checked')].map(c=>+c.value),o1=$('#eOn1').value,o2=$('#eOn2').value||o1;
+  if(o1&&o2<o1){$('#eMsg').textContent='Дата «по» раньше даты «с».';return}
+  const url=$('#eU').value.trim();
+  const v={t,d:$('#eD').value,tm:$('#eTm').value||null,c:$('#eC').value,x:$('#eX').value.trim()||null,url:/^https?:\/\//.test(url)?url:null,
+    pr:a>0?Object.assign({a,c:$('#ePc').value,per:$('#ePp').value},$('#ePf').checked?{from:true}:{}):null,bk:+$('#eBk').value||null,dur:+$('#eDur').value||null,
+    opt:$('#eOpt').checked||null,src:$('#eSrc').value.trim()||null,dw:dw.length&&dw.length<7?dw:null,on:o1?[o1,o2]:null,
+    lat:S.dlg.lat,lng:S.dlg.lng,pn:S.dlg.lat!==null?(S.dlg.pn||null):null};
+  if(!S.dlg.id){const it={id:'i'+uid()};for(const k in v)if(v[k]!==null&&v[k]!=='')it[k]=v[k];it.d=v.d;it.o=oForTime(dayItems(v.d),v.tm);
+    addItem(it,'добавлено «'+t+'»'+(v.d?' на '+dfmt(v.d):' в копилку'))}
+  else{const old=itemById(S.dlg.id);if(!old){dlg.close();return}const set={};
+    for(const k in v){const ov=old[k]===undefined?null:old[k];if(JSON.stringify(ov)!==JSON.stringify(v[k]))set[k]=v[k]}
+    if('d' in set||'tm' in set)set.o=oForTime(dayItems(v.d).filter(x=>x.id!==old.id),v.tm);
+    if(Object.keys(set).length)updItem(old.id,set,'изменено «'+t+'»')}
+  dlg.close();S.dlg=null});
+
+/* ---------- dates and nights editor ---------- */
+function stayRow(s){return'<div class="srow" data-id="'+esc(s.id||'')+'" data-lat="'+(typeof s.lat==='number'?s.lat:'')+'" data-lng="'+(typeof s.lng==='number'?s.lng:'')+'">'+
+  '<label>Где<input class="sN" list="placeList" value="'+esc(s.name||'')+'" placeholder="Кейптаун"></label><label>С<input class="sF" type="date" value="'+esc(s.from||'')+'"></label><label>По<input class="sT" type="date" value="'+esc(s.to||'')+'"></label>'+
+  '<label class="wide">Район и пожелания<input class="sA" value="'+esc(s.area||'')+'"></label><button type="button" class="btn sDel" aria-label="Удалить ночёвку">Убрать</button></div>'}
+function openTripEd(){const t=S.plan.trip||{},ed=$('#tripEd');
+  $('#tF').value=t.from||'';$('#tFa').value=t.arr||'';$('#tT').value=t.to||'';$('#tTd').value=t.dep||'';$('#tN').value=t.n||2;$('#tTi').value=t.title||'';
+  $('#srows').innerHTML=blocks().map(b=>stayRow(S.plan.stays.find(s=>s.id===b.id))).join('');$('#tMsg').textContent='';ed.hidden=false;checkStays();ed.scrollIntoView({behavior:'smooth',block:'start'})}
+function readStays(){return[...document.querySelectorAll('#srows .srow')].map(r=>({id:r.dataset.id||'s'+uid(),name:r.querySelector('.sN').value.trim(),from:r.querySelector('.sF').value,to:r.querySelector('.sT').value,area:r.querySelector('.sA').value.trim(),
+  lat:r.dataset.lat===''?null:+r.dataset.lat,lng:r.dataset.lng===''?null:+r.dataset.lng,_old:S.plan.stays.find(s=>s.id===r.dataset.id)}))}
+function checkStays(){
+  const f=$('#tF').value,t=$('#tT').value,ss=readStays(),w=[];if(!(DT(t)>DT(f))){$('#tMsg').textContent='Дата вылета должна быть позже прилёта.';return false}
+  ss.forEach(s=>{if(!s.name)w.push('у ночёвки нет названия');if(!(DT(s.to)>DT(s.from)))w.push((s.name||'ночёвка')+': «по» должно быть позже «с»')});
+  for(let d=f;d<t;d=addD(d,1)){const c=ss.filter(s=>d>=s.from&&d<s.to).length;if(!c)w.push('ночь на '+dfmt(addD(d,1))+' без жилья');else if(c>1)w.push('ночь на '+dfmt(addD(d,1))+' в двух местах')}
+  $('#tMsg').textContent=w.length?'Проверьте: '+[...new Set(w)].slice(0,4).join('; ')+'.':'Все ночи с '+dfmt(f)+' по '+dfmt(t)+' покрыты.';return!ss.some(s=>!s.name||!(DT(s.to)>DT(s.from)))}
+$('#pTrip').addEventListener('click',()=>{const ed=$('#tripEd');if(ed.hidden)openTripEd();else ed.hidden=true});
+$('#tripEd').addEventListener('input',checkStays);
+$('#tripEd').addEventListener('click',e=>{
+  if(e.target.closest('.sDel')){e.target.closest('.srow').remove();checkStays()}
+  else if(e.target.closest('#sAdd')){const ss=readStays(),last=ss[ss.length-1];$('#srows').insertAdjacentHTML('beforeend',stayRow({name:'',from:last?last.to:$('#tF').value,to:$('#tT').value}));checkStays()}
+  else if(e.target.closest('#tCancel'))$('#tripEd').hidden=true});
+$('#tSave').addEventListener('click',async()=>{
+  if(!checkStays())return;const btn=$('#tSave');btn.disabled=true;
+  try{const ss=readStays();
+    for(const s of ss){const p=PLACES[s.name];if(p){s.lat=p[0];s.lng=p[1]}
+      else if(!(s._old&&s._old.name===s.name&&typeof s.lat==='number')){$('#tMsg').textContent='Ищу «'+s.name+'» на карте…';const c=(await geoSearch(s.name,REGION))[0];s.lat=c?+c.lat.toFixed(4):null;s.lng=c?+c.lng.toFixed(4):null}
+      delete s._old;if(s.lat===null){delete s.lat;delete s.lng}}
+    const t=S.plan.trip||{},set={from:$('#tF').value,to:$('#tT').value,arr:$('#tFa').value||null,dep:$('#tTd').value||null,n:+$('#tN').value||2,title:$('#tTi').value.trim()||null},ch={};
+    for(const k in set)if((t[k]===undefined?null:t[k])!==set[k])ch[k]=set[k];
+    const ops=[],inv=[];
+    if(Object.keys(ch).length){ops.push({op:'trip',set:ch});inv.push({op:'trip',set:pickOld(t,Object.keys(ch))})}
+    if(JSON.stringify(ss)!==JSON.stringify(S.plan.stays)){ops.push({op:'stays',stays:ss});inv.push({op:'stays',stays:clone(S.plan.stays)})}
+    if(ops.length)act(ops,'даты и ночёвки',inv);$('#tripEd').hidden=true}
+  finally{btn.disabled=false}});
+$('#placeList').innerHTML=Object.keys(PLACES).map(p=>'<option value="'+esc(p)+'">').join('');
+
+/* ---------- calendar export ---------- */
+function icsExport(){
+  const t=S.plan.trip||{},L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//capetown-trip//plan//RU','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:'+ie(t.title||'Поездка'),'X-WR-TIMEZONE:Africa/Johannesburg'];
+  const stamp=new Date().toISOString().replace(/[-:]|\.\d+/g,''),u=ms=>new Date(ms).toISOString().replace(/[-:]|\.\d+/g,'');
+  tripDays().forEach(d=>dayItems(d).forEach(it=>{
+    L.push('BEGIN:VEVENT','UID:'+it.id+'@capetown-trip','DTSTAMP:'+stamp);
+    if(it.tm){const[h,m]=it.tm.split(':').map(Number),s=DT(d)+((h-2)*60+m)*6e4;L.push('DTSTART:'+u(s),'DTEND:'+u(s+(+it.dur||90)*6e4))}
+    else L.push('DTSTART;VALUE=DATE:'+d.replace(/-/g,''),'DTEND;VALUE=DATE:'+addD(d,1).replace(/-/g,''));
+    L.push('SUMMARY:'+ie((it.opt?'(по желанию) ':'')+it.t));
+    const ds=[it.x,it.pr?priceText(it.pr):'',+it.bk===1?'Нужна бронь':'',it.url].filter(Boolean).join('\n');if(ds)L.push('DESCRIPTION:'+ie(ds));
+    if(it.pn)L.push('LOCATION:'+ie(it.pn));if(typeof it.lat==='number')L.push('GEO:'+it.lat+';'+it.lng);if(it.url)L.push('URL:'+it.url.replace(/[\r\n]/g,''));
+    L.push('END:VEVENT')}));
+  L.push('END:VCALENDAR');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.map(fold).join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'}));a.download='capetown-plan.ics';
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+const ie=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+function fold(line){const te=new TextEncoder();let out='',cur='',n=0;for(const ch of line){const b=te.encode(ch).length;if(n+b>73){out+=cur+'\r\n ';cur='';n=1}cur+=ch;n+=b}return out+cur}
+
+/* ---------- loading ---------- */
+async function loadPlan(){
+  if(PQ.ops.length||drag||(S.dlg&&dlg.open))return;
+  const r=await readJSON(PLAN_PATH);
+  if(!r){if(!S.planLoaded){$('#pdays').innerHTML='<p class="empty">Не удалось загрузить план, обновите страницу.</p>'}return}
+  if(r.sha!==undefined)S.psha=r.sha;S.plan=normPlan(r.data||{});S.planLoaded=true;renderPlanAll()}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!PQ.ops.length)loadPlan()});
+
 /* ---------- boot ---------- */
-renderDays();
-$('#days').addEventListener('click',e=>{const b=e.target.closest('.day');if(b)selectDay(+b.dataset.i)});
+$('#days').addEventListener('click',e=>{const b=e.target.closest('.day');if(b)selectDay(b.dataset.d)});
 document.querySelectorAll('.views button').forEach(b=>b.addEventListener('click',()=>{if(S.sel!==null)selectDay(null,true);setView(b.dataset.v)}));
-initMap();renderOwner();renderRates();loadData();
+renderPlanAll();initMap();renderOwner();renderRates();loadData();loadPlan();
 }
 </script>
 </body>
