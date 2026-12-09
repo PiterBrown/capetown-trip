@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T19:32:32.047Z",
+ "updated": "2026-12-09T19:37:18.026Z",
  "rates": {
   "ZAR": 16.9,
   "RUB": 82.5,
@@ -113,6 +113,24 @@
    "lat": -33.91893,
    "lng": 18.38537,
    "added": "2026-12-09T19:32:15.832Z"
+  },
+  {
+   "id": "mxgj4n88eco6cv",
+   "url": "https://www.booking.com/hotel/za/ilita-lodge.ru.html?label=mkt123sc-bb7ad8d8-f95d-4352-a3cc-8a790aa6bea7&aid=304142&ucfs=1&checkin=2027-01-11&checkout=2027-01-12&dest_id=256413&dest_type=landmark&group_adults=2&no_rooms=1&group_children=0&nflt=mealplan%3D1&srpvid=975b8104c88014e3cd3ff20e5d9a9d89&srepoch=1796843920&all_sr_blocks=37287910_358242481_2_1_0&highlighted_blocks=37287910_358242481_2_1_0&matching_block_id=37287910_358242481_2_1_0&atlas_src=sr_iw_title",
+   "name": "Garden Route Ilita Lodge 4*",
+   "block": "bot",
+   "ci": "2027-01-11",
+   "co": "2027-01-12",
+   "price": 4782,
+   "cur": "RUB",
+   "kind": "total",
+   "bf": true,
+   "fc": true,
+   "note": "25 минут на машине до сафари",
+   "chosen": false,
+   "lat": null,
+   "lng": null,
+   "added": "2026-12-09T19:36:55.448Z"
   }
  ]
 }
