@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-04T05:12:04Z",
+ "updated": "2026-12-09T18:52:42.831Z",
  "trip": {
   "title": "Кейптаун и Garden Route",
   "from": "2027-01-04",
@@ -1448,6 +1448,24 @@
    "pn": "Paternoster",
    "bk": 1,
    "src": "план друга"
+  },
+  {
+   "id": "imxghjqg2sq966i",
+   "t": "Вечерний сафари",
+   "d": "2027-01-11",
+   "c": "tour",
+   "url": "https://secure.activitybridge.com/book?activityid=10883&_gl=1*kq6lvx*_gcl_au*NDk4NzM3NjQwLjE3OTYyMjA5MTg.*_ga*NzE2NjAwODk3LjE3OTYyMjA5MTg.*_ga_RP7W5D757N*czE3OTY4NDEyODIkbzIkZzEkdDE3OTY4NDE5NTIkajYwJGwwJGgxMzcyOTE1NTU4",
+   "pr": {
+    "a": 1790,
+    "c": "ZAR",
+    "per": "p"
+   },
+   "bk": 1,
+   "dur": 210,
+   "lat": -34.03113,
+   "lng": 22.14264,
+   "pn": "Botlierskop Private Game Reserve",
+   "o": 5000
   }
  ]
 }
