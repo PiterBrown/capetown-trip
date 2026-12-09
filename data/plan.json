@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-09T18:52:42.831Z",
+ "updated": "2026-12-09T18:52:57.147Z",
  "trip": {
   "title": "Кейптаун и Garden Route",
   "from": "2027-01-04",
@@ -1465,7 +1465,8 @@
    "lat": -34.03113,
    "lng": 22.14264,
    "pn": "Botlierskop Private Game Reserve",
-   "o": 5000
+   "o": 3500,
+   "tm": "15:30"
   }
  ]
 }
