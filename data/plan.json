@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-09T19:33:29.283Z",
+ "updated": "2026-12-09T19:33:31.787Z",
  "trip": {
   "title": "Кейптаун и Garden Route",
   "from": "2027-01-04",
@@ -540,7 +540,7 @@
     "c": "ZAR",
     "per": "p"
    },
-   "bk": 1,
+   "bk": 2,
    "src": "созвон",
    "dur": 180,
    "url": "https://secure.activitybridge.com/book?activityid=10882&_gl=1*a2n5ss*_gcl_au*NDk4NzM3NjQwLjE3OTYyMjA5MTg.*_ga*NzE2NjAwODk3LjE3OTYyMjA5MTg.*_ga_RP7W5D757N*czE3OTY4NDEyODIkbzIkZzEkdDE3OTY4NDE5NTIkajYwJGwwJGgxMzcyOTE1NTU4"
