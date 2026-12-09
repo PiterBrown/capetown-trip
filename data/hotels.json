@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T19:32:16.585Z",
+ "updated": "2026-12-09T19:32:32.047Z",
  "rates": {
   "ZAR": 16.9,
   "RUB": 82.5,
@@ -109,7 +109,7 @@
    "bf": false,
    "fc": false,
    "note": "",
-   "chosen": false,
+   "chosen": true,
    "lat": -33.91893,
    "lng": 18.38537,
    "added": "2026-12-09T19:32:15.832Z"
