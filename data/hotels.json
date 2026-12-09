@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T14:45:36.863Z",
+ "updated": "2026-12-09T19:11:11.016Z",
  "rates": {
   "ZAR": 16.9,
   "RUB": 82.5,
@@ -41,6 +41,24 @@
    "lat": -33.91965,
    "lng": 18.41931,
    "added": "2026-12-01T14:45:35.602Z"
+  },
+  {
+   "id": "mxgi7izqt8mltp",
+   "url": "https://www.booking.com/hotel/za/botlierskop-private-game-reserve.ru.html?label=mkt123sc-bb7ad8d8-f95d-4352-a3cc-8a790aa6bea7&aid=304142&ucfs=1&checkin=2027-01-11&checkout=2027-01-12&dest_id=256413&dest_type=landmark&group_adults=2&no_rooms=1&group_children=0&srpvid=975b8104c88014e3cd3ff20e5d9a9d89&srepoch=1796841660&all_sr_blocks=35519518_217167175_2_21_0_1424891&highlighted_blocks=35519518_217167175_2_21_0_1424891&matching_block_id=35519518_217167175_2_21_0_1424891&atlas_src=sr_iw_title",
+   "name": "Botlierskop Private Game Reserve",
+   "block": "bot",
+   "ci": "2027-01-11",
+   "co": "2027-01-12",
+   "price": 108073,
+   "cur": "RUB",
+   "kind": "total",
+   "bf": true,
+   "fc": true,
+   "note": "Полный пансион + 2 сафари (закат и рассвет)",
+   "chosen": false,
+   "lat": -34.03113,
+   "lng": 22.14264,
+   "added": "2026-12-09T19:11:10.312Z"
   }
  ]
 }
