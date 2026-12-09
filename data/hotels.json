@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T19:26:52.079Z",
+ "updated": "2026-12-09T19:32:16.585Z",
  "rates": {
   "ZAR": 16.9,
   "RUB": 82.5,
@@ -95,6 +95,24 @@
    "lat": -34.00874,
    "lng": 22.14009,
    "added": "2026-12-09T19:25:51.212Z"
+  },
+  {
+   "id": "mxgiynh4f276ea",
+   "url": "https://www.airbnb.ru/rooms/1038316094013818019?photo_id=1793616766&source_impression_id=p3_b379f26e-df41-4835-bcf1-0addd0443ce3_1038316094013818019_0&previous_page_section_name=1000",
+   "name": "Виды из павильона в Си Пойнте",
+   "block": "ct1",
+   "ci": "2027-01-04",
+   "co": "2027-01-11",
+   "price": 840,
+   "cur": "USD",
+   "kind": "total",
+   "bf": false,
+   "fc": false,
+   "note": "",
+   "chosen": false,
+   "lat": -33.91893,
+   "lng": 18.38537,
+   "added": "2026-12-09T19:32:15.832Z"
   }
  ]
 }
