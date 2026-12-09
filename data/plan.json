@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-09T18:53:55.621Z",
+ "updated": "2026-12-09T18:54:34.031Z",
  "trip": {
   "title": "Кейптаун и Garden Route",
   "from": "2027-01-04",
@@ -531,7 +531,7 @@
    "tm": "07:00",
    "t": "Утреннее сафари",
    "c": "nature",
-   "x": "Выезд к животным около 3 часов. Если живёте в тентовом лодже — входит в цену; отдельно около R750 с человека.",
+   "x": "Выезд к животным около 3 часов. Если живёте в тентовом лодже — входит в цену;",
    "lat": -34.031,
    "lng": 22.139,
    "pn": "Botlierskop",
@@ -542,7 +542,8 @@
    },
    "bk": 1,
    "src": "созвон",
-   "dur": 180
+   "dur": 180,
+   "url": "https://secure.activitybridge.com/book?activityid=10882&_gl=1*a2n5ss*_gcl_au*NDk4NzM3NjQwLjE3OTYyMjA5MTg.*_ga*NzE2NjAwODk3LjE3OTYyMjA5MTg.*_ga_RP7W5D757N*czE3OTY4NDEyODIkbzIkZzEkdDE3OTY4NDE5NTIkajYwJGwwJGgxMzcyOTE1NTU4"
   },
   {
    "id": "i30",
