@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T19:21:14.975Z",
+ "updated": "2026-12-09T19:24:23.354Z",
  "rates": {
   "ZAR": 16.9,
   "RUB": 82.5,
@@ -59,24 +59,6 @@
    "lat": -34.03113,
    "lng": 22.14264,
    "added": "2026-12-09T19:11:10.312Z"
-  },
-  {
-   "id": "mxgiftwxypfpp3",
-   "url": "https://www.booking.com/hotel/za/mountain-view-klein-brak-river.ru.html?label=mkt123sc-bb7ad8d8-f95d-4352-a3cc-8a790aa6bea7&aid=304142&ucfs=1&checkin=2027-01-11&checkout=2027-01-12&dest_id=256413&dest_type=landmark&group_adults=2&no_rooms=1&group_children=0&srpvid=975b8104c88014e3cd3ff20e5d9a9d89&srepoch=1796843481&all_sr_blocks=1509233501_422683418_6_0_0&highlighted_blocks=1509233501_422683418_6_0_0&matching_block_id=1509233501_422683418_6_0_0&atlas_src=sr_iw_title",
-   "name": "Mountain View Klein Brak River",
-   "block": "bot",
-   "ci": "2027-01-11",
-   "co": "2027-01-12",
-   "price": 6923,
-   "cur": "RUB",
-   "kind": "total",
-   "bf": false,
-   "fc": false,
-   "note": "12 минут на машине до сафари",
-   "chosen": false,
-   "lat": -34.08809,
-   "lng": 22.14642,
-   "added": "2026-12-09T19:17:37.713Z"
   },
   {
    "id": "mxgikgxvqc54on",
