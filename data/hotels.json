@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T19:17:38.500Z",
+ "updated": "2026-12-09T19:21:14.975Z",
  "rates": {
   "ZAR": 16.9,
   "RUB": 82.5,
@@ -77,6 +77,24 @@
    "lat": -34.08809,
    "lng": 22.14642,
    "added": "2026-12-09T19:17:37.713Z"
+  },
+  {
+   "id": "mxgikgxvqc54on",
+   "url": "https://www.booking.com/hotel/za/julsie-39-s-home.ru.html?label=mkt123sc-bb7ad8d8-f95d-4352-a3cc-8a790aa6bea7&aid=304142&ucfs=1&checkin=2027-01-11&checkout=2027-01-12&dest_id=256413&dest_type=landmark&group_adults=2&no_rooms=1&group_children=0&nflt=mealplan%3D1&srpvid=975b8104c88014e3cd3ff20e5d9a9d89&srepoch=1796843920&all_sr_blocks=440104304_245100553_2_1_0&highlighted_blocks=440104304_245100553_2_1_0&matching_block_id=440104304_245100553_2_1_0&atlas_src=sr_iw_title",
+   "name": "Julsie's Home",
+   "block": "bot",
+   "ci": "2027-01-11",
+   "co": "2027-01-12",
+   "price": 8462,
+   "cur": "RUB",
+   "kind": "total",
+   "bf": true,
+   "fc": false,
+   "note": "15 минут до сафари",
+   "chosen": false,
+   "lat": -34.08007,
+   "lng": 22.16402,
+   "added": "2026-12-09T19:21:14.179Z"
   }
  ]
 }
