@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T10:33:39.757Z",
+ "updated": "2027-01-01T10:43:09.291Z",
  "rates": {
   "ZAR": 16.9,
   "RUB": 82.5,
@@ -185,6 +185,24 @@
    "lat": -33.90791,
    "lng": 18.40422,
    "added": "2027-01-01T10:33:39.134Z"
+  },
+  {
+   "id": "mycv6sj6humet1",
+   "url": "https://www.marriott.com/reservation/rateListMenu.mi",
+   "name": "Protea Hotel Cape Town Sea Point",
+   "block": "ct2",
+   "ci": "2027-01-14",
+   "co": "2027-01-17",
+   "price": 716,
+   "cur": "USD",
+   "kind": "total",
+   "bf": false,
+   "fc": false,
+   "note": "Близко к морю, но без вида на него",
+   "chosen": false,
+   "lat": -33.91717,
+   "lng": 18.38773,
+   "added": "2027-01-01T10:43:08.658Z"
   }
  ]
 }
