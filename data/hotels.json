@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T11:20:01.225Z",
+ "updated": "2027-01-01T11:24:10.268Z",
  "rates": {
   "ZAR": 16.9,
   "RUB": 82.5,
@@ -293,6 +293,24 @@
    "lat": -33.90146,
    "lng": 18.40155,
    "added": "2027-01-01T11:20:00.571Z"
+  },
+  {
+   "id": "mycwnj85v4b1he",
+   "url": "https://www.airbnb.ru/rooms/715330091017946481?adults=2&check_in=2027-01-14&check_out=2027-01-17&search_mode=regular_search&photo_id=1489299559&source_impression_id=p3_1798802535_P3SktgPl0RsJA5ET&previous_page_section_name=1001&federated_search_id=26ec047b-c558-45af-b8a1-0768a066aa3c",
+   "name": "Кондоминиум целиком, Муилл Пойнт",
+   "block": "ct2",
+   "ci": "2027-01-14",
+   "co": "2027-01-17",
+   "price": 397,
+   "cur": "USD",
+   "kind": "total",
+   "bf": false,
+   "fc": false,
+   "note": "Хороший вид на океан",
+   "chosen": false,
+   "lat": null,
+   "lng": null,
+   "added": "2027-01-01T11:24:09.365Z"
   }
  ]
 }
