@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T11:15:12.419Z",
+ "updated": "2027-01-01T11:20:01.225Z",
  "rates": {
   "ZAR": 16.9,
   "RUB": 82.5,
@@ -275,6 +275,24 @@
    "lat": -33.90422,
    "lng": 18.39897,
    "added": "2027-01-01T11:13:58.937Z"
+  },
+  {
+   "id": "mycwi797fhelvi",
+   "url": "https://www.airbnb.ru/rooms/1694032875639384128?adults=2&check_in=2027-01-14&check_out=2027-01-17&search_mode=regular_search&photo_id=2694993286&source_impression_id=p3_1798802320_P3IZukoJztOSXrhS&previous_page_section_name=1001&federated_search_id=0e396c26-5069-417c-8011-ade64e87ab93",
+   "name": "Vredenhof Mouille Point",
+   "block": "ct2",
+   "ci": "2027-01-14",
+   "co": "2027-01-17",
+   "price": 573,
+   "cur": "USD",
+   "kind": "total",
+   "bf": false,
+   "fc": false,
+   "note": "Хороший вид на океан",
+   "chosen": false,
+   "lat": -33.90146,
+   "lng": 18.40155,
+   "added": "2027-01-01T11:20:00.571Z"
   }
  ]
 }
