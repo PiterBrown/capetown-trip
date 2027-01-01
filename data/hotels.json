@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T10:43:09.291Z",
+ "updated": "2027-01-01T10:59:01.593Z",
  "rates": {
   "ZAR": 16.9,
   "RUB": 82.5,
@@ -203,6 +203,24 @@
    "lat": -33.91717,
    "lng": 18.38773,
    "added": "2027-01-01T10:43:08.658Z"
+  },
+  {
+   "id": "mycvr7c0xeotmp",
+   "url": "https://www.marriott.com/en-us/hotels/cptbr-protea-hotel-cape-town-waterfront-breakwater-lodge/overview/",
+   "name": "Protea Hotel Cape Town Waterfront Breakwater Lodge",
+   "block": "ct2",
+   "ci": "2027-01-14",
+   "co": "2027-01-17",
+   "price": 620,
+   "cur": "USD",
+   "kind": "total",
+   "bf": false,
+   "fc": false,
+   "note": "Отель в бухте, может быть номер с видом на бухту и яхты",
+   "chosen": false,
+   "lat": -33.90785,
+   "lng": 18.41577,
+   "added": "2027-01-01T10:59:00.961Z"
   }
  ]
 }
