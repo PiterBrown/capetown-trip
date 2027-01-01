@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2027-01-01T09:36:13.726Z",
+ "updated": "2027-01-01T09:36:38.299Z",
  "trip": {
   "title": "Кейптаун и Garden Route",
   "from": "2027-01-04",
@@ -1274,7 +1274,7 @@
   {
    "id": "imxghjqg2sq966i",
    "t": "Вечерний сафари",
-   "d": "2027-01-11",
+   "d": "2027-01-13",
    "c": "nature",
    "url": "https://secure.activitybridge.com/book?activityid=10883&_gl=1*kq6lvx*_gcl_au*NDk4NzM3NjQwLjE3OTYyMjA5MTg.*_ga*NzE2NjAwODk3LjE3OTYyMjA5MTg.*_ga_RP7W5D757N*czE3OTY4NDEyODIkbzIkZzEkdDE3OTY4NDE5NTIkajYwJGwwJGgxMzcyOTE1NTU4",
    "pr": {
@@ -1287,7 +1287,7 @@
    "lat": -34.03113,
    "lng": 22.14264,
    "pn": "Botlierskop Private Game Reserve",
-   "o": 3500,
+   "o": 3000,
    "tm": "15:30",
    "x": "Выезд к животным около 3 часов. Если живёте в тентовом лодже — входит в цену;"
   },
