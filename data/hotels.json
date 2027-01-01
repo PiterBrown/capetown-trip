@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T11:24:21.123Z",
+ "updated": "2027-01-01T17:20:22.423Z",
  "rates": {
   "ZAR": 16.9,
   "RUB": 82.5,
@@ -311,6 +311,24 @@
    "lat": -33.89951,
    "lng": 18.41003,
    "added": "2027-01-01T11:24:09.365Z"
+  },
+  {
+   "id": "myd9dm1044a6gw",
+   "url": "https://www.booking.com/hotel/za/sky-villa-boutique.ru.html?aid=304142&label=mkt123sc-bb7ad8d8-f95d-4352-a3cc-8a790aa6bea7&sid=faa3905efc2e792ecb17920888f0e46f&all_sr_blocks=286320202_415613341_2_1_0&checkin=2027-01-11&checkout=2027-01-13&dest_id=-1273101&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=2&highlighted_blocks=286320202_415613341_2_1_0&hpos=2&matching_block_id=286320202_415613341_2_1_0&nflt=ht_id%3D204%3Broomfacility%3D108%3Bclass%3D5&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&sr_pri_blocks=286320202_415613341_2_1_0__1350000&srepoch=1798818901&srpvid=0ddb20718ae47df93aee8f79bcd35c1c&type=total&ucfs=1&",
+   "name": "Sky Villa Boutique Hotel by Raw Africa Collection",
+   "block": "pl",
+   "ci": "2027-01-11",
+   "co": "2027-01-13",
+   "price": 804,
+   "cur": "USD",
+   "kind": "total",
+   "bf": true,
+   "fc": false,
+   "note": "",
+   "chosen": false,
+   "lat": null,
+   "lng": null,
+   "added": "2027-01-01T17:20:21.444Z"
   }
  ]
 }
