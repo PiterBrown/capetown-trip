@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T10:15:16.387Z",
+ "updated": "2027-01-01T10:16:32.487Z",
  "rates": {
   "ZAR": 16.9,
   "RUB": 82.5,
@@ -144,7 +144,7 @@
    "kind": "total",
    "bf": true,
    "fc": false,
-   "note": "",
+   "note": "У пляжа",
    "chosen": false,
    "lat": -34.07669,
    "lng": 23.37168,
