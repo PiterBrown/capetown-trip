@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T17:20:22.423Z",
+ "updated": "2027-01-01T17:20:44.195Z",
  "rates": {
   "ZAR": 16.9,
   "RUB": 82.5,
@@ -325,7 +325,7 @@
    "bf": true,
    "fc": false,
    "note": "",
-   "chosen": false,
+   "chosen": true,
    "lat": null,
    "lng": null,
    "added": "2027-01-01T17:20:21.444Z"
