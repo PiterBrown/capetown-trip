@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T11:01:47.039Z",
+ "updated": "2027-01-01T11:10:50.202Z",
  "rates": {
   "ZAR": 16.9,
   "RUB": 82.5,
@@ -239,6 +239,24 @@
    "lat": -33.91271,
    "lng": 18.42505,
    "added": "2027-01-01T11:01:46.330Z"
+  },
+  {
+   "id": "mycw6dzokefpl7",
+   "url": "https://www.airbnb.ru/rooms/1041077464312817893?adults=2&check_in=2027-01-14&check_out=2027-01-17&search_mode=regular_search&photo_id=2230655060&source_impression_id=p3_1798801719_P3MSNCpphm8tX6uY&previous_page_section_name=1001&federated_search_id=946a1c39-4338-4886-915c-a69b732117e6",
+   "name": "Студия в Си-Пойнт с видом на Атлантический океан",
+   "block": "ct2",
+   "ci": "2027-01-14",
+   "co": "2027-01-17",
+   "price": 354,
+   "cur": "USD",
+   "kind": "total",
+   "bf": false,
+   "fc": false,
+   "note": "Вид на море частичный с балкона",
+   "chosen": false,
+   "lat": null,
+   "lng": null,
+   "added": "2027-01-01T11:10:49.428Z"
   }
  ]
 }
