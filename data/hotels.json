@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T09:41:50.888Z",
+ "updated": "2027-01-01T10:15:16.387Z",
  "rates": {
   "ZAR": 16.9,
   "RUB": 82.5,
@@ -131,6 +131,24 @@
    "lat": -34.04108,
    "lng": 22.22782,
    "added": "2026-12-09T19:36:55.448Z"
+  },
+  {
+   "id": "mycu6xmzubvv0i",
+   "url": "https://www.booking.com/hotel/za/cottage-pie-by-robberg.ru.html?label=mkt123sc-bb7ad8d8-f95d-4352-a3cc-8a790aa6bea7&aid=304142&ucfs=1&checkin=2027-01-11&checkout=2027-01-13&dest_id=-1273101&dest_type=city&group_adults=2&no_rooms=1&group_children=0&nflt=mealplan%3D1&srpvid=c58f0492ed5fede3e89cd8b802cde7db&srepoch=1798798396&all_sr_blocks=826865901_347157103_2_33_0&highlighted_blocks=826865901_347157103_2_33_0&matching_block_id=826865901_347157103_2_33_0&atlas_src=sr_iw_title",
+   "name": "Cottage Pie By Robberg",
+   "block": "pl",
+   "ci": "2027-01-11",
+   "co": "2027-01-13",
+   "price": 377,
+   "cur": "USD",
+   "kind": "total",
+   "bf": true,
+   "fc": false,
+   "note": "",
+   "chosen": false,
+   "lat": -34.07669,
+   "lng": 23.37168,
+   "added": "2027-01-01T10:15:15.659Z"
   }
  ]
 }
