@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T10:16:32.487Z",
+ "updated": "2027-01-01T10:18:49.279Z",
  "rates": {
   "ZAR": 16.9,
   "RUB": 82.5,
@@ -149,6 +149,24 @@
    "lat": -34.07669,
    "lng": 23.37168,
    "added": "2027-01-01T10:15:15.659Z"
+  },
+  {
+   "id": "mycubhwl8js56f",
+   "url": "https://www.booking.com/hotel/za/christiana-lodge.ru.html?label=mkt123sc-bb7ad8d8-f95d-4352-a3cc-8a790aa6bea7&aid=304142&ucfs=1&checkin=2027-01-11&checkout=2027-01-13&dest_id=-1273101&dest_type=city&group_adults=2&no_rooms=1&group_children=0&nflt=mealplan%3D1&srpvid=c58f0492ed5fede3e89cd8b802cde7db&srepoch=1798798536&all_sr_blocks=24088028_448102682_2_1_0&highlighted_blocks=24088028_448102682_2_1_0&matching_block_id=24088028_448102682_2_1_0&atlas_src=sr_iw_title",
+   "name": "Christiana Lodge",
+   "block": "pl",
+   "ci": "2027-01-11",
+   "co": "2027-01-13",
+   "price": 379,
+   "cur": "USD",
+   "kind": "total",
+   "bf": true,
+   "fc": false,
+   "note": "Не у пляжа, но видовые двери в отеле",
+   "chosen": false,
+   "lat": -34.08807,
+   "lng": 23.36885,
+   "added": "2027-01-01T10:18:48.549Z"
   }
  ]
 }
